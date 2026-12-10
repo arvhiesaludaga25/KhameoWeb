@@ -33,7 +33,7 @@ function RoomModal({ open, labelledBy, onEscape, className, children }) {
                 onEscape?.();
             }}
             className={cn(
-                'm-auto w-[calc(100%-32px)] max-w-[560px] rounded-card bg-white px-8 py-8 text-center text-ink shadow-xl backdrop:bg-ink/50',
+                'm-auto w-[calc(100%-32px)] max-w-[560px] rounded-card bg-white px-8 py-8 text-center text-ink shadow-xl backdrop:bg-ink/50 max-lg:max-h-[calc(100dvh-32px)] max-sm:px-5 max-sm:py-6',
                 className,
             )}
         >
@@ -79,7 +79,7 @@ export function PauseModal({ open, used, pausedMs, onResume, onFinish }) {
             </h2>
             <p className="mx-auto mt-2 max-w-[400px] text-sm font-semibold text-ink">{PAUSE_TEXT[used]}</p>
             <PauseTimer pausedMs={pausedMs} />
-            <div className="mt-6 grid grid-cols-2 gap-3">
+            <div className="mt-6 grid grid-cols-2 gap-3 max-sm:grid-cols-1">
                 <Button onClick={onResume}>Resume rehearsal</Button>
                 <Button variant="neutral" onClick={onFinish}>
                     Finish session early
@@ -103,7 +103,7 @@ export function ResumeConfirm({ open, pausedMs, onKeepPaused, onResume }) {
                 unpause your speech recording immediately.
             </p>
             <PauseTimer pausedMs={pausedMs} />
-            <div className="mt-6 grid grid-cols-2 gap-3">
+            <div className="mt-6 grid grid-cols-2 gap-3 max-sm:grid-cols-1">
                 <Button onClick={onKeepPaused}>Keep paused</Button>
                 <Button variant="neutral" onClick={onResume}>
                     Yes, resume recording
@@ -141,7 +141,7 @@ export function FinishConfirm({ open, elapsedMs, estimateMs, onContinue, onFinis
                 You have completed {formatClock(elapsedMs)} of your {formatClock(estimateMs)} rehearsal. Ending now will
                 generate your score breakdown and feedback based on the recorded audio so far.
             </p>
-            <div className="mt-6 grid grid-cols-2 gap-3">
+            <div className="mt-6 grid grid-cols-2 gap-3 max-sm:grid-cols-1">
                 <Button variant="neutral" onClick={onContinue}>
                     Continue rehearsal
                 </Button>
@@ -176,7 +176,7 @@ export function NoPausesLeft({ shown }) {
     return (
         <div
             role="alert"
-            className="fixed bottom-28 left-1/2 z-40 flex -translate-x-1/2 items-center gap-4 rounded-card border-2 border-danger-line bg-white px-5 py-4 shadow-lg"
+            className="fixed bottom-28 left-1/2 z-40 flex -translate-x-1/2 items-center gap-4 rounded-card border-2 border-danger-line bg-white px-5 py-4 shadow-lg max-sm:w-[calc(100%-32px)]"
         >
             <span className="grid size-10 place-items-center rounded-full bg-danger-line text-white">
                 <CircleAlert aria-hidden="true" className="size-6" />

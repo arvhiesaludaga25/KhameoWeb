@@ -5,6 +5,7 @@
 import { useCallback, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useMatches, useParams } from 'react-router-dom';
 import Button from '../../../components/ui/Button';
+import useCurrentTabInView from '../../../hooks/useCurrentTabInView';
 import { cn } from '../../../lib/utils';
 import useLoad from '../../settings/useLoad';
 import { getGroup } from '../groups.api';
@@ -182,31 +183,47 @@ export default function GroupLayout() {
                 showTemplates={group.role === 'host' && pathname.endsWith('/activities')}
             />
 
-            <nav aria-label="Group sections" className="mt-4 inline-flex gap-1 rounded-xl bg-divider/70 p-1">
-                {tabs.map((tab) => (
-                    <NavLink
-                        key={tab.label}
-                        to={tab.to ? `${base}/${tab.to}` : base}
-                        // The first tab only matches exactly; other tabs stay active on their sub-pages (Units → a Unit).
-                        end={!tab.to}
-                        className={({ isActive }) =>
-                            cn(
-                                'grid h-9 place-items-center rounded-lg px-3 text-xs font-semibold transition-colors',
-                                isActive || isAlsoActive(tab, pathname, base)
-                                    ? 'bg-brand text-white'
-                                    : 'text-muted hover:text-ink',
-                            )
-                        }
-                    >
-                        {tab.label}
-                    </NavLink>
-                ))}
-            </nav>
+            <GroupTabs tabs={tabs} base={base} />
 
             <div className="mt-4">
                 <Outlet context={{ group, setPageCrumb, reloadGroup: reload }} />
             </div>
         </section>
+    );
+}
+
+/** The group's tab bar. Below 1024px it scrolls sideways. */
+function GroupTabs({ tabs, base }) {
+    const { pathname } = useLocation();
+    const rowRef = useCurrentTabInView();
+
+    return (
+        <nav
+            ref={rowRef}
+            aria-label="Group sections"
+            className="relative mt-4 inline-flex gap-1 rounded-xl bg-divider/70 p-1 max-lg:max-w-full max-lg:overflow-x-auto max-lg:[scrollbar-width:none]"
+        >
+            {tabs.map((tab) => {
+                const alsoActive = isAlsoActive(tab, pathname, base);
+                return (
+                    <NavLink
+                        key={tab.label}
+                        to={tab.to ? `${base}/${tab.to}` : base}
+                        // The first tab only matches exactly; other tabs stay active on their sub-pages (Units → a Unit).
+                        end={!tab.to}
+                        data-current={alsoActive || undefined}
+                        className={({ isActive }) =>
+                            cn(
+                                'grid h-9 place-items-center rounded-lg px-3 text-xs font-semibold transition-colors max-lg:h-11 max-lg:whitespace-nowrap',
+                                isActive || alsoActive ? 'bg-brand text-white' : 'text-muted hover:text-ink',
+                            )
+                        }
+                    >
+                        {tab.label}
+                    </NavLink>
+                );
+            })}
+        </nav>
     );
 }
 
@@ -260,8 +277,8 @@ function TransferRequest({ group, onAnswered }) {
     }
 
     return (
-        <div className="mb-4 flex items-center gap-4 rounded-xl border border-accent/30 bg-accent-soft px-4 py-3">
-            <div className="flex-1 text-sm text-ink">
+        <div className="mb-4 flex items-center gap-4 rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 max-sm:flex-wrap max-sm:gap-3">
+            <div className="flex-1 text-sm text-ink max-sm:basis-full">
                 <p className="font-semibold">{transfer.from} asked you to become the Primary Host of {group.name}.</p>
                 <p className="mt-0.5 text-xs text-muted">
                     You’d run the group, its Units and its settings. {failed && 'That didn’t go through. Try again.'}

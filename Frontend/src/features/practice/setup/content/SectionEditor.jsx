@@ -459,7 +459,7 @@ function SelectionBar({ selection, sections, onClear, onMoveTo, onNewSection, on
     const slidesPicked = selection.kind === 'slides';
 
     return (
-        <div className="sticky top-2 z-10 mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-brand-dark px-3 py-2 text-white shadow-lg">
+        <div className="sticky top-2 z-10 mt-3 flex flex-wrap max-lg:top-[calc(var(--top-bar)+0.5rem)] items-center gap-2 rounded-xl bg-brand-dark px-3 py-2 text-white shadow-lg">
             <span className="mr-auto text-xs font-semibold">
                 {plural(count, slidesPicked ? 'slide' : 'section')} highlighted
             </span>

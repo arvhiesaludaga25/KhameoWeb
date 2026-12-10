@@ -1,10 +1,12 @@
 // Shared frame of every Settings page (/settings/...): title, Sign out, the left menu,
-// the page itself in the middle, and the account summary on the right.
+// the page itself in the middle, and the account summary on the right. Below 1024px they stack: the menu is a
+// row that scrolls sideways, then the page, then the summary.
 
 import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import Button from '../../../components/ui/Button';
 import { useAuth } from '../../../hooks/useAuth';
+import useCurrentTabInView from '../../../hooks/useCurrentTabInView';
 import { formatDay } from '../../../lib/formatDate';
 import { cn } from '../../../lib/utils';
 import Panel from '../../groups/components/Panel';
@@ -45,6 +47,7 @@ export default function SettingsLayout() {
     const { user, logout } = useAuth();
     const summary = useLoad(getAccountSummary);
     const [signingOut, setSigningOut] = useState(false);
+    const menuRef = useCurrentTabInView();
 
     // RequireAuth sends the user to /login once they're signed out.
     async function signOut() {
@@ -70,8 +73,12 @@ export default function SettingsLayout() {
                 </Button>
             </div>
 
-            <div className="mt-6 grid grid-cols-[180px_1fr_260px] items-start gap-4">
-                <nav aria-label="Settings sections" className="rounded-card border border-divider bg-white p-2">
+            <div className="mt-6 grid grid-cols-1 items-start gap-4 lg:grid-cols-[180px_1fr_260px]">
+                <nav
+                    ref={menuRef}
+                    aria-label="Settings sections"
+                    className="relative rounded-card border border-divider bg-white p-2 max-lg:flex max-lg:min-w-0 max-lg:gap-1 max-lg:overflow-x-auto max-lg:p-1 max-lg:[scrollbar-width:none]"
+                >
                     {SECTIONS.map((section) => (
                         <NavLink
                             key={section.label}
@@ -79,7 +86,7 @@ export default function SettingsLayout() {
                             end
                             className={({ isActive }) =>
                                 cn(
-                                    'block rounded-lg px-3 py-2.5 text-sm transition-colors',
+                                    'block rounded-lg px-3 py-2.5 text-sm transition-colors max-lg:shrink-0 max-lg:rounded-[14px] max-lg:py-3 max-lg:whitespace-nowrap',
                                     isActive
                                         ? 'bg-brand-soft font-semibold text-brand-dark'
                                         : 'text-ink hover:bg-canvas',

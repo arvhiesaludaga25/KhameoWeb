@@ -75,7 +75,7 @@ function Library() {
                                 aria-controls={`templates-panel-${item.id}`}
                                 onClick={() => selectTab(item.id)}
                                 className={cn(
-                                    'h-full flex-1 rounded-lg px-3 text-sm transition-colors',
+                                    'h-full flex-1 rounded-lg px-3 text-sm transition-colors max-sm:px-1 max-sm:whitespace-nowrap',
                                     selected ? 'bg-accent-soft font-semibold text-accent' : 'text-muted hover:text-ink',
                                 )}
                             >

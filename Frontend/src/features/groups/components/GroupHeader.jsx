@@ -67,7 +67,7 @@ export default function GroupHeader({ group, newActivityTo, showTemplates = fals
                 </span>
             </GroupCover>
 
-            <div className="flex items-center gap-4 px-3 py-4">
+            <div className="flex items-center gap-4 px-3 py-4 max-sm:flex-wrap">
                 {group.logoUrl ? (
                     <GroupLogo src={group.logoUrl} className="size-10 rounded-xl" />
                 ) : (
@@ -77,11 +77,12 @@ export default function GroupHeader({ group, newActivityTo, showTemplates = fals
                 )}
 
                 <div className="min-w-0 flex-1">
-                    <h1 className="truncate text-xl leading-tight">{group.name}</h1>
-                    <p className="mt-1 truncate text-xs text-white/70">{details.join(' · ')}</p>
+                    <h1 className="truncate text-xl leading-tight max-sm:whitespace-normal">{group.name}</h1>
+                    <p className="mt-1 truncate text-xs text-white/70 max-sm:whitespace-normal">{details.join(' · ')}</p>
                 </div>
 
-                <div className="flex shrink-0 gap-2">
+                {/* On phones the buttons get their own row under the name. */}
+                <div className="flex shrink-0 gap-2 max-sm:w-full max-sm:empty:hidden max-sm:*:h-11 max-sm:*:flex-1">
                     {isMember && (
                         <Button
                             variant="neutral"

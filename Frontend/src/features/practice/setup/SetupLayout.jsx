@@ -118,7 +118,7 @@ export default function SetupLayout({ flow }) {
     const problem = stepProblem(index, draft);
 
     return (
-        <section className="flex min-h-[calc(100dvh-4rem)] flex-col">
+        <section className="flex min-h-[calc(100dvh-4rem)] flex-col max-lg:min-h-[calc(100dvh-var(--top-bar)-3rem-var(--tab-bar))]">
             <title>{isReview ? 'Review · Khameo' : 'Set up your session · Khameo'}</title>
 
             <header className="flex items-start justify-between gap-4">
@@ -131,7 +131,7 @@ export default function SetupLayout({ flow }) {
                     </p>
                 </div>
                 {!isReview && (
-                    <span className="rounded-lg bg-divider/70 px-3 py-1.5 text-sm font-semibold text-muted">
+                    <span className="shrink-0 rounded-lg bg-divider/70 px-3 py-1.5 text-sm font-semibold text-muted">
                         Draft saved
                     </span>
                 )}
@@ -162,7 +162,7 @@ export default function SetupLayout({ flow }) {
 /** Five bars with labels. Steps already passed are links back to them. */
 function StepBar({ current, setupUrl }) {
     return (
-        <ol className="mt-6 grid grid-cols-5 gap-3">
+        <ol className="mt-6 grid grid-cols-5 gap-3 max-sm:gap-1.5">
             {SETUP_STEPS.map((step, index) => {
                 const done = index < current;
                 const content = (
@@ -175,7 +175,7 @@ function StepBar({ current, setupUrl }) {
                         />
                         <span
                             className={cn(
-                                'mt-2 block text-xs',
+                                'mt-2 block text-xs max-sm:text-[11px]',
                                 index === current && 'font-semibold text-ink',
                                 done && 'text-brand',
                                 index > current && 'text-muted',
@@ -188,7 +188,7 @@ function StepBar({ current, setupUrl }) {
                 return (
                     <li key={step.label} aria-current={index === current ? 'step' : undefined}>
                         {done ? (
-                            <Link to={stepUrl(index, setupUrl)} className="block hover:opacity-80">
+                            <Link to={stepUrl(index, setupUrl)} className="block hover:opacity-80 max-lg:-mb-4 max-lg:min-h-11">
                                 {content}
                             </Link>
                         ) : (

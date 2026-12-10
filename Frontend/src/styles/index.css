@@ -51,8 +51,38 @@
   --radius-card: 18px;
 }
 
+/* Sizes of the signed-in app's shell (AppLayout), by screen width. */
+:root {
+  --page-x: 1rem;     /* space left and right of every page */
+  --top-bar: 3.75rem; /* TopBar's height below 1024px */
+  /* MobileTabBar's height, with the iPhone home bar. 0 from 1024px up, where the Sidebar replaces it. */
+  --tab-bar: calc(4rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (width >= 48rem) {
+  :root {
+    --page-x: 2rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --page-x: 3.5rem;
+    --tab-bar: 0px;
+  }
+}
+
+/* Jumping or tabbing to something never leaves it behind the top or bottom bar. */
+@media (width < 64rem) {
+  html:has(.app-shell) {
+    scroll-padding-block: var(--top-bar) var(--tab-bar);
+  }
+}
+
 @layer base {
   body {
+    /* viewport-fit=cover (index.html) lets pages reach the screen's edges; keep content off a sideways notch. */
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
     @apply bg-canvas font-sans text-ink antialiased;
   }
 

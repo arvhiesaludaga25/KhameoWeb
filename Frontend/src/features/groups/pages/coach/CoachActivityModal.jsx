@@ -46,9 +46,12 @@ function ModalContent({ activity, onClose, reviewQueueTo }) {
             <h2 className="mt-3 text-2xl leading-tight text-ink">{activity.title}</h2>
             <p className="mt-1 text-xs text-muted">{details.summary}</p>
 
-            <div className="mt-3 grid grid-cols-3 gap-2">
+            <div className="mt-3 grid grid-cols-3 gap-2 max-sm:grid-cols-1">
                 {details.boxes.map((box) => (
-                    <div key={box.label} className="rounded-xl bg-canvas px-3 py-2">
+                    <div
+                        key={box.label}
+                        className="rounded-xl bg-canvas px-3 py-2 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3"
+                    >
                         <p className="text-xs text-muted">{box.label}</p>
                         <p className="text-sm font-bold whitespace-nowrap text-ink">{box.value}</p>
                     </div>
@@ -90,7 +93,7 @@ function ModalContent({ activity, onClose, reviewQueueTo }) {
                 </table>
             )}
 
-            <div className="mt-4 flex items-center gap-2">
+            <div className="mt-4 flex items-center gap-2 max-sm:flex-wrap max-sm:*:flex-auto">
                 {/* Close sits on the right when it's the only button. */}
                 <Button
                     variant="neutral"

@@ -36,7 +36,7 @@ export default function ConfirmDialog({
         e.preventDefault();
         if (!loading) onCancel();
       }}
-      className="m-auto w-[calc(100%-32px)] max-w-[400px] rounded-card bg-white p-6 text-ink shadow-xl backdrop:bg-ink/40"
+      className="m-auto w-[calc(100%-32px)] max-w-[400px] rounded-card bg-white p-6 text-ink shadow-xl backdrop:bg-ink/40 max-lg:max-h-[calc(100dvh-32px)] max-sm:p-5"
     >
       <h2 id={`${id}-title`} className="text-2xl leading-tight">
         {title}
@@ -44,7 +44,8 @@ export default function ConfirmDialog({
       <div id={`${id}-body`} className="mt-2 text-sm leading-[21px] text-muted">
         {children}
       </div>
-      <div className="mt-6 flex justify-end gap-3">
+      {/* Below 1024px the buttons share the width, and a long label wraps instead of sticking out. */}
+      <div className="mt-6 flex justify-end gap-3 max-lg:flex-wrap max-lg:*:h-auto max-lg:*:min-h-11 max-lg:*:flex-auto max-lg:*:whitespace-normal">
         <Button variant="neutral" disabled={loading} onClick={onCancel}>
           {cancelLabel}
         </Button>

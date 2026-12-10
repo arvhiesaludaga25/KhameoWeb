@@ -31,16 +31,17 @@ export default function Modal({ open, onClose, label, className, children }) {
             // A click on the <dialog> itself (not its content) is a click on the backdrop.
             onClick={(event) => event.target === event.currentTarget && onClose()}
             className={cn(
-                'm-auto w-[calc(100%-32px)] max-w-[480px] rounded-card bg-white p-0 text-ink shadow-xl backdrop:bg-ink/40',
+                'm-auto w-[calc(100%-32px)] max-w-[480px] rounded-card bg-white p-0 text-ink shadow-xl backdrop:bg-ink/40 max-lg:max-h-[calc(100dvh-32px)]',
                 className,
             )}
         >
             <div className="relative p-5">
+                {/* The ::after makes it easier to tap on small screens without covering the text next to it. */}
                 <button
                     type="button"
                     onClick={onClose}
                     aria-label="Close"
-                    className="absolute top-4 right-4 grid size-8 place-items-center rounded-lg text-muted hover:bg-canvas hover:text-ink"
+                    className="absolute top-4 right-4 grid size-8 place-items-center rounded-lg text-muted hover:bg-canvas hover:text-ink max-lg:after:absolute max-lg:after:-inset-1.5"
                 >
                     <X aria-hidden="true" className="size-4" />
                 </button>

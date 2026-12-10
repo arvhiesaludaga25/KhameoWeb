@@ -231,18 +231,25 @@ function Wizard({ groupId, activityId, setup, start, editing }) {
             </div>
 
             {!isReview && (
-                <footer className="sticky bottom-0 -mx-14 -mb-8 mt-8 flex items-center gap-4 border-t border-divider bg-canvas px-14 py-4">
+                <footer className="sticky bottom-(--tab-bar) -mx-(--page-x) -mb-8 mt-8 flex items-center gap-4 border-t border-divider bg-canvas px-(--page-x) py-4 max-lg:flex-wrap max-lg:gap-y-1 max-lg:py-2">
                     {stepIndex > 0 && (
-                        <Button variant="secondary" size="sm" onClick={() => goTo(stepIndex - 1)}>
+                        <Button variant="secondary" size="sm" className="max-lg:h-11" onClick={() => goTo(stepIndex - 1)}>
                             Back
                         </Button>
                     )}
-                    <Link to={activitiesPath} className="text-sm font-semibold text-brand hover:underline">
+                    <Link to={activitiesPath} className="text-sm font-semibold text-brand hover:underline max-lg:py-3">
                         Cancel
                     </Link>
 
-                    <span className="ml-auto text-xs text-muted">{problem ?? `Next: ${next}`}</span>
-                    <Button size="sm" disabled={Boolean(problem)} onClick={() => goTo(stepIndex + 1)}>
+                    <span className="ml-auto text-xs text-muted max-lg:order-first max-lg:ml-0 max-lg:basis-full">
+                        {problem ?? `Next: ${next}`}
+                    </span>
+                    <Button
+                        size="sm"
+                        className="max-lg:ml-auto max-lg:h-11"
+                        disabled={Boolean(problem)}
+                        onClick={() => goTo(stepIndex + 1)}
+                    >
                         Continue
                     </Button>
                 </footer>

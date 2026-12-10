@@ -1,34 +1,16 @@
-// The app's left navigation. Your groups come from getMyGroups() (docs/api-groups.md).
+// The app's left navigation from 1024px up (below that, see MobileTabBar.jsx). Your groups come from getMyGroups() (docs/api-groups.md).
 // Your profile and notifications are in the TopBar, floating at the top right of the page.
 
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import {
-    AudioLines,
-    ChartNoAxesColumn,
-    ChevronDown,
-    House,
-    LibraryBig,
-    Mic,
-    Settings,
-    Users,
-} from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import Logo from './Logo';
+import { NAV_ITEMS } from './navItems';
 import { getMyGroups } from '../../features/groups/groups.api';
 import useLoad from '../../features/settings/useLoad';
 import { cn } from '../../lib/utils';
 
 // Most groups listed under "Groups" in the sidebar.
 const MAX_SIDEBAR_GROUPS = 3;
-
-const NAV_ITEMS = [
-    { to: '/home', label: 'Home', icon: House },
-    { to: '/practice', label: 'Solo Practice', icon: Mic },
-    { to: '/library', label: 'Library', icon: LibraryBig },
-    { to: '/groups', label: 'Groups', icon: Users, hasGroupList: true },
-    { to: '/rehearsal', label: 'Real Time Rehearsal', icon: AudioLines },
-    { to: '/analytics', label: 'Analytics', icon: ChartNoAxesColumn },
-    { to: '/settings', label: 'Settings', icon: Settings },
-];
 
 /**
  * Left navigation for the signed-in app.
@@ -40,7 +22,7 @@ export default function Sidebar() {
     const inGroups = pathname === '/groups' || pathname.startsWith('/groups/');
 
     return (
-        <aside className="fixed inset-y-0 left-0 z-30 flex w-[240px] flex-col bg-sidebar text-white">
+        <aside className="fixed inset-y-0 left-0 z-30 hidden w-[240px] flex-col bg-sidebar text-white lg:flex">
             <Link to="/home" className="px-5 pt-6 pb-7">
                 <Logo light />
             </Link>
