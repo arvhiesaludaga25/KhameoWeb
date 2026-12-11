@@ -16,16 +16,18 @@ export default function PracticeHome({ templatesOpen = false }) {
     const navigate = useNavigate();
     const { data, setData, loading, error, reload } = useLoad(getPracticeHome);
 
+    // The layout follows the room the page has (@container), not the window: the sidebar can be full or minimized.
+    // mobile:…min-h-11: on phones and tablets every button and link is at least 44px tall.
     return (
-        <section className="mx-auto max-w-[1200px]">
+        <section className="@container mx-auto max-w-[1200px] mobile:[&_:is(a,button)]:min-h-11">
             <title>Solo Practice · Khameo</title>
 
-            <header className="flex items-start justify-between gap-4">
+            <header className="flex items-start justify-between gap-4 @max-xl:flex-col">
                 <div>
-                    <h1 className="text-[32px] leading-tight text-ink">Solo Practice</h1>
+                    <h1 className="text-[28px] leading-tight text-ink @md:text-[32px]">Solo Practice</h1>
                     <p className="mt-1 text-sm text-muted">Rehearse at your own pace, anytime.</p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex gap-2 @max-md:w-full @max-md:*:flex-1">
                     {/* FRONTEND ONLY: the setup isn't built yet; this opens a placeholder page. */}
                     <Button to="/practice/new/setup" size="sm">
                         <Plus aria-hidden="true" className="size-4" />

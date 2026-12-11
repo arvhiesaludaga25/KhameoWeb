@@ -26,15 +26,15 @@ export default function SetupDraftCard({ draft, onDiscard }) {
     }
 
     return (
-        <section className="flex items-center justify-between gap-4 rounded-card border border-divider border-l-4 border-l-brand bg-white px-5 py-4">
-            <div>
+        <section className="flex items-center justify-between gap-4 rounded-card border border-divider border-l-4 border-l-brand bg-white px-5 py-4 @max-md:flex-col @max-md:items-stretch">
+            <div className="min-w-0 wrap-break-word">
                 <h2 className="text-base leading-tight text-ink">Continue your setup</h2>
                 <p className="mt-1 text-xs text-muted">
                     {draft.title} · saved {formatAgo(draft.saved_at)}
                 </p>
                 {failed && <p className="mt-1 text-xs text-danger">Couldn’t discard the setup. Try again.</p>}
             </div>
-            <div className="flex gap-2">
+            <div className="flex shrink-0 gap-2 @max-md:*:flex-1">
                 {/* FRONTEND ONLY: the setup isn't built yet; this opens a placeholder page. */}
                 <PillButton to={`/practice/new/setup?draft=${draft.id}`} size="md">
                     Resume

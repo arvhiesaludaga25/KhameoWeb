@@ -172,9 +172,12 @@ export default function UploadPanel({ kind, onUploaded }) {
             )}
 
             <h3 className="mt-6 text-sm font-semibold text-ink">What happens next</h3>
-            <ol className="mt-3 grid grid-cols-3 gap-3">
+            <ol className="mt-3 grid gap-3 @min-[40rem]:grid-cols-3">
                 {settings.steps.map((text, index) => (
-                    <li key={text} className="flex gap-3 rounded-xl bg-canvas px-4 py-3">
+                    <li
+                        key={text}
+                        className="flex gap-3 rounded-xl bg-canvas px-4 py-3 @min-[40rem]:@max-[56rem]:flex-col @min-[40rem]:@max-[56rem]:gap-2"
+                    >
                         <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-dark text-xs font-semibold text-white">
                             {index + 1}
                         </span>
@@ -203,10 +206,10 @@ function TypeScript({ onCancel, onDone }) {
                 rows={14}
                 aria-label="Your script"
                 placeholder="Good morning po, panel. Today we present…"
-                className="mt-4 w-full resize-y rounded-xl border border-line bg-white px-4 py-3 text-sm leading-relaxed text-ink outline-none focus:border-brand"
+                className="mt-4 w-full resize-y rounded-xl border border-line bg-white px-4 py-3 text-sm leading-relaxed text-ink outline-none focus:border-brand mobile:text-base mobile:leading-relaxed"
             />
-            <div className="mt-3 flex items-center gap-3">
-                <span className="flex-1 text-xs text-muted">
+            <div className="mt-3 flex items-center gap-3 @max-md:flex-wrap @max-md:[&>button]:flex-auto">
+                <span className="flex-1 text-xs text-muted @max-md:basis-full">
                     {words} {words === 1 ? 'word' : 'words'}
                     {!enough && words > 0 && ` · at least ${MIN_TYPED_WORDS} to continue`}
                 </span>

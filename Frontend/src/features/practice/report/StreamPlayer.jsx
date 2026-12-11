@@ -24,6 +24,7 @@ function bars(seed, count) {
  * <StreamPlayer url={report.audio.url} from={part.start_ms} to={part.end_ms} label="Introduction" ref={player}
  *               markers={[{ at_ms, kind: 'slide' | 'filler', label }]} speed />
  * Times are session time (ms). Without from/to it plays everything (`to` defaults to durationMs).
+ * It follows its own width (@container): on a narrow one, the waveform goes below the play button and the time.
  */
 export default function StreamPlayer(props) {
     // A new part (or recording) starts fresh: stopped, at its beginning.
@@ -85,97 +86,99 @@ function Player({ url, from = 0, to, durationMs, label, markers = [], speed = fa
     const share = (at - from) / length;
 
     return (
-        <div className={cn('flex items-center gap-4 rounded-xl bg-canvas px-4 py-3', className)}>
-            <audio
-                ref={audio}
-                src={url ?? undefined}
-                preload="metadata"
-                onLoadedMetadata={(event) => {
-                    event.currentTarget.currentTime = from / 1000;
-                    event.currentTarget.playbackRate = rate;
-                }}
-                onPlay={() => setPlaying(true)}
-                onPause={() => setPlaying(false)}
-                onTimeUpdate={onTime}
-                onContextMenu={(event) => event.preventDefault()}
-                className="hidden"
-            />
-            <button
-                type="button"
-                onClick={toggle}
-                disabled={!url}
-                aria-label={playing ? `Pause ${label}` : `Play ${label}`}
-                className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-dark text-white hover:bg-brand disabled:opacity-50"
-            >
-                {playing ? (
-                    <Pause aria-hidden="true" className="size-4 fill-current" />
-                ) : (
-                    <Play aria-hidden="true" className="ml-0.5 size-4 fill-current" />
-                )}
-            </button>
-
-            <div className="relative min-w-0 flex-1">
-                <div
-                    role="slider"
-                    tabIndex={0}
-                    aria-label={`Position in ${label}`}
-                    aria-valuemin={0}
-                    aria-valuemax={Math.round(length / 1000)}
-                    aria-valuenow={Math.round((at - from) / 1000)}
-                    aria-valuetext={`${clock(at - from)} of ${clock(length)}`}
-                    onClick={onBarClick}
-                    onKeyDown={(event) => {
-                        if (event.key === 'ArrowRight') seek(at + 5000);
-                        if (event.key === 'ArrowLeft') seek(at - 5000);
+        <div className={cn('@container', className)}>
+            <div className="flex items-center gap-4 rounded-xl bg-canvas px-4 py-3 @max-md:flex-wrap @max-md:gap-x-3">
+                <audio
+                    ref={audio}
+                    src={url ?? undefined}
+                    preload="metadata"
+                    onLoadedMetadata={(event) => {
+                        event.currentTarget.currentTime = from / 1000;
+                        event.currentTarget.playbackRate = rate;
                     }}
-                    className="flex h-10 cursor-pointer items-center gap-[3px]"
-                >
-                    {shape.map((height, index) => (
-                        <span
-                            key={index}
-                            className={cn(
-                                'w-[3px] flex-1 rounded-full',
-                                index / BARS <= share ? 'bg-brand-dark' : 'bg-brand/25',
-                            )}
-                            style={{ height: `${height * 100}%` }}
-                        />
-                    ))}
-                </div>
-                {markers.map((marker, index) => {
-                    const left = `${((marker.at_ms - from) / length) * 100}%`;
-                    return marker.kind === 'slide' ? (
-                        <span
-                            key={index}
-                            title={marker.label}
-                            className="pointer-events-none absolute -top-3 h-[calc(100%+12px)] border-l border-ink/30 pl-1 text-[10px] leading-none text-muted"
-                            style={{ left }}
-                        >
-                            {marker.label}
-                        </span>
-                    ) : (
-                        <span
-                            key={index}
-                            title={marker.label}
-                            className="pointer-events-none absolute -bottom-2 size-1.5 -translate-x-1/2 rounded-full bg-accent"
-                            style={{ left }}
-                        />
-                    );
-                })}
-            </div>
-
-            {speed && (
+                    onPlay={() => setPlaying(true)}
+                    onPause={() => setPlaying(false)}
+                    onTimeUpdate={onTime}
+                    onContextMenu={(event) => event.preventDefault()}
+                    className="hidden"
+                />
                 <button
                     type="button"
-                    onClick={() => setRate(SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length])}
-                    aria-label={`Playback speed ${rate}×`}
-                    className="shrink-0 rounded px-1.5 text-xs font-semibold text-ink hover:bg-ink/5"
+                    onClick={toggle}
+                    disabled={!url}
+                    aria-label={playing ? `Pause ${label}` : `Play ${label}`}
+                    className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-dark text-white hover:bg-brand disabled:opacity-50 mobile:size-11"
                 >
-                    {rate}×
+                    {playing ? (
+                        <Pause aria-hidden="true" className="size-4 fill-current" />
+                    ) : (
+                        <Play aria-hidden="true" className="ml-0.5 size-4 fill-current" />
+                    )}
                 </button>
-            )}
-            <span className="shrink-0 text-[13px] text-ink tabular-nums">
-                {clock(at - from)} / {clock(length)}
-            </span>
+
+                <div className="relative min-w-0 flex-1 @max-md:order-2 @max-md:basis-full">
+                    <div
+                        role="slider"
+                        tabIndex={0}
+                        aria-label={`Position in ${label}`}
+                        aria-valuemin={0}
+                        aria-valuemax={Math.round(length / 1000)}
+                        aria-valuenow={Math.round((at - from) / 1000)}
+                        aria-valuetext={`${clock(at - from)} of ${clock(length)}`}
+                        onClick={onBarClick}
+                        onKeyDown={(event) => {
+                            if (event.key === 'ArrowRight') seek(at + 5000);
+                            if (event.key === 'ArrowLeft') seek(at - 5000);
+                        }}
+                        className="flex h-10 cursor-pointer items-center gap-[3px] @max-md:gap-px mobile:h-11"
+                    >
+                        {shape.map((height, index) => (
+                            <span
+                                key={index}
+                                className={cn(
+                                    'w-[3px] flex-1 rounded-full',
+                                    index / BARS <= share ? 'bg-brand-dark' : 'bg-brand/25',
+                                )}
+                                style={{ height: `${height * 100}%` }}
+                            />
+                        ))}
+                    </div>
+                    {markers.map((marker, index) => {
+                        const left = `${((marker.at_ms - from) / length) * 100}%`;
+                        return marker.kind === 'slide' ? (
+                            <span
+                                key={index}
+                                title={marker.label}
+                                className="pointer-events-none absolute -top-3 h-[calc(100%+12px)] border-l border-ink/30 pl-1 text-[10px] leading-none text-muted"
+                                style={{ left }}
+                            >
+                                {marker.label}
+                            </span>
+                        ) : (
+                            <span
+                                key={index}
+                                title={marker.label}
+                                className="pointer-events-none absolute -bottom-2 size-1.5 -translate-x-1/2 rounded-full bg-accent"
+                                style={{ left }}
+                            />
+                        );
+                    })}
+                </div>
+
+                {speed && (
+                    <button
+                        type="button"
+                        onClick={() => setRate(SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length])}
+                        aria-label={`Playback speed ${rate}×`}
+                        className="shrink-0 rounded px-1.5 text-xs font-semibold text-ink hover:bg-ink/5 @max-md:order-1 mobile:min-w-11"
+                    >
+                        {rate}×
+                    </button>
+                )}
+                <span className="shrink-0 text-[13px] text-ink tabular-nums @max-md:ml-auto">
+                    {clock(at - from)} / {clock(length)}
+                </span>
+            </div>
         </div>
     );
 }

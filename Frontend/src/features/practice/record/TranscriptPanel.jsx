@@ -14,7 +14,10 @@ const LISTENING = {
     starting: 'Getting ready…',
 };
 
-/** `live` is useLiveRecording()'s value. */
+/**
+ * `live` is useLiveRecording()'s value. Below the room (see PracticeRecord's @container) it stops at 384px tall and
+ * scrolls inside; beside the room on a smaller window it's as tall as the room.
+ */
 export default function TranscriptPanel({ live }) {
     const [autoScroll, setAutoScroll] = useState(true);
     const [hidden, setHidden] = useState(false);
@@ -33,7 +36,7 @@ export default function TranscriptPanel({ live }) {
     return (
         <section
             aria-label="Live transcript"
-            className="flex min-h-0 flex-col rounded-card border border-divider bg-white p-5"
+            className="flex min-h-0 min-w-0 flex-col rounded-card border border-divider bg-white p-5 @max-[56rem]:max-h-96 @max-md:p-4 @min-[56rem]:@max-[66rem]:h-0 @min-[56rem]:@max-[66rem]:min-h-full"
         >
             <header className="flex items-center gap-2">
                 <h2 className="flex-1 text-lg tracking-[-0.01em] text-ink">Live transcript</h2>

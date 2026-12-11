@@ -40,7 +40,7 @@ export default function SidePanel({ open, onClose, label, className, children })
                         type="button"
                         onClick={onClose}
                         aria-label="Close"
-                        className="absolute top-6 right-5 grid size-9 place-items-center rounded-lg text-muted hover:bg-white hover:text-ink"
+                        className="absolute top-6 right-5 grid size-9 place-items-center rounded-lg text-muted hover:bg-white hover:text-ink mobile:top-5 mobile:right-4 mobile:size-11"
                     >
                         <X aria-hidden="true" className="size-5" />
                     </button>

@@ -63,13 +63,15 @@ export default function PracticeMicCheck() {
 
     const ready = Boolean(session) && heard && brain.reachable;
 
+    // The layout follows the room the page has (@container), not the window: the sidebar can be full or minimized.
+    // mobile:…min-h-11: on phones and tablets every button and link is at least 44px tall.
     return (
-        <section className="flex min-h-[calc(100dvh-4rem)] flex-col">
+        <section className="@container flex min-h-[calc(100dvh-4rem)] flex-col mobile:min-h-[calc(100dvh-var(--top-bar)-3rem-var(--tab-bar))] mobile:[&_:is(a,button)]:min-h-11">
             <title>Test your microphone · Khameo</title>
-            <h1 className="text-[32px] leading-tight text-ink">Test your microphone</h1>
+            <h1 className="text-[28px] leading-tight text-ink @md:text-[32px]">Test your microphone</h1>
             <p className="mt-1 text-xs text-muted">Solo Practice · Before you begin</p>
 
-            <ol className="mt-4 flex gap-2 text-xs font-semibold">
+            <ol className="mt-4 flex flex-wrap gap-2 text-xs font-semibold @max-md:gap-1.5 @max-md:text-[11px] @max-md:*:px-2.5">
                 <li className="flex items-center gap-1 rounded-full bg-brand-soft px-3 py-1.5 text-brand">
                     <Check aria-hidden="true" className="size-3.5" />
                     Setup complete
@@ -83,9 +85,13 @@ export default function PracticeMicCheck() {
             <div className="mt-5 flex-1">
                 <LoadState loading={loading} error={error} onRetry={reload}>
                     {session && (
-                        <div className="grid grid-cols-[1fr_340px] items-start gap-4">
-                            <VoiceCheck onHeard={setHeard} onDevice={setDeviceId} />
-                            <aside className="space-y-4">
+                        // The test, with your rehearsal beside it. With less room your rehearsal goes below the
+                        // test, in two columns on tablets.
+                        <div className="grid grid-cols-1 items-start gap-4 @4xl:grid-cols-[1fr_340px]">
+                            <div className="@container min-w-0">
+                                <VoiceCheck onHeard={setHeard} onDevice={setDeviceId} />
+                            </div>
+                            <aside className="grid grid-cols-1 items-start gap-4 @min-[40rem]:@max-4xl:grid-cols-2 @min-[40rem]:@max-4xl:*:first:row-span-2">
                                 <SessionSummary session={session} />
                                 {focus.length > 0 && <FocusCard focus={focus} />}
                                 <BrainStatus brain={brain} onRetry={recheck} />
@@ -136,7 +142,10 @@ function SessionSummary({ session }) {
                 {rows.map(([label, value]) => (
                     <div key={label} className="flex justify-between gap-4 py-2.5 text-xs">
                         <dt className="shrink-0 text-muted">{label}</dt>
-                        <dd className="min-w-0 truncate text-right font-semibold text-ink" title={value}>
+                        <dd
+                            className="min-w-0 truncate text-right font-semibold text-ink @max-[66rem]:wrap-anywhere @max-[66rem]:whitespace-normal"
+                            title={value}
+                        >
                             {value}
                         </dd>
                     </div>

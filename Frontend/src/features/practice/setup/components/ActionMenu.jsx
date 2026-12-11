@@ -40,7 +40,8 @@ export default function ActionMenu({ label, items, className }) {
                 aria-haspopup="menu"
                 aria-expanded={open}
                 onClick={() => setOpen((value) => !value)}
-                className="grid size-6 place-items-center rounded-md bg-white/90 text-ink shadow-sm hover:bg-white"
+                // The ::after makes it easier to tap on phones and tablets.
+                className="relative grid size-6 place-items-center rounded-md bg-white/90 text-ink shadow-sm hover:bg-white mobile:after:absolute mobile:after:-inset-2.5"
             >
                 <EllipsisVertical aria-hidden="true" className="size-3.5" />
             </button>
@@ -48,7 +49,7 @@ export default function ActionMenu({ label, items, className }) {
                 <ul
                     role="menu"
                     aria-label={label}
-                    className="absolute top-full right-0 z-20 mt-1 w-52 rounded-xl border border-divider bg-white py-1 shadow-lg"
+                    className="absolute top-full right-0 z-20 mt-1 w-52 rounded-xl border border-divider bg-white py-1 shadow-lg max-sm:w-40"
                 >
                     {items.map((item, index) =>
                         item.heading ? (
@@ -70,7 +71,7 @@ export default function ActionMenu({ label, items, className }) {
                                         item.onSelect();
                                     }}
                                     className={cn(
-                                        'block w-full px-3 py-1.5 text-left text-xs hover:bg-canvas disabled:opacity-40',
+                                        'block w-full px-3 py-1.5 text-left text-xs hover:bg-canvas disabled:opacity-40 mobile:text-sm',
                                         item.danger ? 'text-danger' : 'text-ink',
                                     )}
                                 >

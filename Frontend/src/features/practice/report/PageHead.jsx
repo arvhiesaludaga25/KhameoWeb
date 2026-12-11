@@ -19,14 +19,14 @@ export default function PageHead({ crumbs = [], title, subtitle, status, actions
     const StatusIcon = status?.icon;
     return (
         <header className="flex flex-wrap items-start justify-between gap-4">
-            <div className="min-w-0">
+            <div className="min-w-0 wrap-break-word">
                 {crumbs.length > 0 && (
                     <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
                         {crumbs.map((crumb, index) => (
                             <Fragment key={index}>
                                 {index > 0 && <span aria-hidden="true"> / </span>}
                                 {crumb.to ? (
-                                    <Link to={crumb.to} className="hover:text-ink hover:underline">
+                                    <Link to={crumb.to} className="hover:text-ink hover:underline mobile:-my-3.5 mobile:py-3.5">
                                         {crumb.label}
                                     </Link>
                                 ) : (
@@ -36,7 +36,7 @@ export default function PageHead({ crumbs = [], title, subtitle, status, actions
                         ))}
                     </nav>
                 )}
-                <h1 className="mt-2 text-[32px] leading-tight tracking-[-0.02em] text-ink">{title}</h1>
+                <h1 className="mt-2 text-[28px] leading-tight @md:text-[32px] tracking-[-0.02em] text-ink">{title}</h1>
                 {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
                 {status && (
                     <span

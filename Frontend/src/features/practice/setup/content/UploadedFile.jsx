@@ -13,12 +13,15 @@ export default function UploadedFile({ file, onChange }) {
     const isSlides = file.kind === 'slides';
 
     return (
-        <div className="flex items-center gap-4 rounded-card border border-divider bg-white px-5 py-4">
+        <div className="flex items-center gap-4 rounded-card border border-divider bg-white px-5 py-4 @max-xl:flex-wrap @max-xl:gap-x-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-dark">
                 <FileText aria-hidden="true" className="size-5" />
             </span>
-            <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-ink">{file.name}</p>
+            {/* Small: the icon, name and "Uploaded" share the first line, and Change file gets its own. */}
+            <div className="min-w-0 flex-1 @max-xl:basis-[calc(100%-10rem)]">
+                <p className="truncate text-sm font-semibold text-ink @max-[66rem]:wrap-anywhere @max-[66rem]:whitespace-normal">
+                    {file.name}
+                </p>
                 <p className="text-xs text-muted">
                     {isSlides ? `${file.slides} slides` : `${file.words} words`} ·{' '}
                     {isSlides ? 'Visual outlines' : 'Memorized script'}
@@ -28,7 +31,7 @@ export default function UploadedFile({ file, onChange }) {
             <button
                 type="button"
                 onClick={() => setConfirming(true)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-semibold text-ink hover:bg-canvas"
+                className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-line px-4 text-sm font-semibold text-ink hover:bg-canvas @max-xl:w-full"
             >
                 <RefreshCw aria-hidden="true" className="size-4" />
                 Change file
@@ -45,7 +48,7 @@ export default function UploadedFile({ file, onChange }) {
                 }}
                 onCancel={() => setConfirming(false)}
             >
-                “{file.name}” will be removed, along with its sections and every change you made to them, including
+                <span className="max-xl:wrap-anywhere">“{file.name}”</span> will be removed, along with its sections and every change you made to them, including
                 the Removed tab. You’ll upload a new file next.
             </ConfirmDialog>
         </div>

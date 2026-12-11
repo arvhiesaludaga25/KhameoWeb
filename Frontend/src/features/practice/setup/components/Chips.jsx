@@ -52,7 +52,10 @@ export function AddChip({ label, square = false, onAdd }) {
                 aria-label={label}
                 placeholder={label.replace('Add ', 'New ')}
                 maxLength={40}
-                className={cn('h-9 w-44 border border-brand bg-white px-3 text-xs text-ink outline-none', shape)}
+                className={cn(
+                    'h-9 w-44 border border-brand bg-white px-3 text-xs text-ink outline-none mobile:h-11 mobile:text-base',
+                    shape,
+                )}
             />
         );
     }

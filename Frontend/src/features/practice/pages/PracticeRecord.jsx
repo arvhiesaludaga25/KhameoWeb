@@ -60,8 +60,9 @@ export default function PracticeRecord() {
     const load = useCallback(() => getPracticeSession(sessionId), [sessionId]);
     const { data: session, loading, error, reload } = useLoad(load);
 
+    // mobile:…min-h-11: on phones and tablets every button and link is at least 44px tall.
     return (
-        <section className="flex min-h-[calc(100dvh-4rem)] flex-col">
+        <section className="flex min-h-[calc(100dvh-4rem)] flex-col mobile:min-h-[calc(100dvh-var(--top-bar)-3rem-var(--tab-bar))] mobile:[&_:is(a,button)]:min-h-11">
             <LoadState loading={loading} error={error} onRetry={reload}>
                 {session && <Room session={session} />}
             </LoadState>
@@ -229,145 +230,162 @@ function Room({ session }) {
     return (
         <>
             <title>{`${session.title} · Recording · Khameo`}</title>
-            <div className="flex items-start justify-between gap-4">
-                <div>
-                    <h1 className="text-[28px] leading-tight text-ink">{session.title}</h1>
-                    <p className="mt-1 text-[13px] text-muted">Solo Practice · {DELIVERY_LABELS[session.mode]}</p>
-                </div>
-                <RecordingPill status={live.status} phase={phase} />
-            </div>
-
-            <ol className="mt-4 flex gap-2 text-[13px] font-semibold">
-                <li className="flex items-center gap-1.5 rounded-[13.5px] bg-brand-soft px-4 py-2 text-brand">
-                    <Check aria-hidden="true" className="size-3.5" />
-                    Setup complete
-                </li>
-                <li className="flex items-center gap-1.5 rounded-[13.5px] bg-brand-soft px-4 py-2 text-brand">
-                    <Check aria-hidden="true" className="size-3.5" />
-                    Microphone test
-                </li>
-                <li aria-current="step" className="rounded-[13.5px] bg-brand px-4 py-2 text-white">
-                    3 Practice
-                </li>
-            </ol>
-
-            {live.status === 'failed' && (
-                <Alert
-                    variant="error"
-                    title={live.elapsedMs ? 'The recording stopped' : 'The recording couldn’t start'}
-                    className="mt-4"
-                    actions={
-                        <Button variant="secondary" size="sm" onClick={() => navigate('/practice')}>
-                            Back to Solo Practice
-                        </Button>
-                    }
-                >
-                    {live.error}
-                </Alert>
-            )}
-
-            <div className="mt-5">
-                <RoomStatus live={live} estimateMs={estimateMs} label={progressLabel(session, step)} />
-            </div>
-
-            <div className={cn('mt-4 grid items-stretch gap-4', !collapsed && 'grid-cols-[minmax(0,1fr)_480px]')}>
-                <section
-                    aria-label={heading.title}
-                    className="flex min-w-0 flex-col rounded-card border border-divider bg-white p-5"
-                >
-                    <header className="flex items-start justify-between gap-4">
-                        <div className="min-w-0">
-                            <h2 className="text-lg tracking-[-0.01em] text-ink">{heading.title}</h2>
-                            <p className="mt-1 truncate text-[13px] text-muted">{heading.subtitle}</p>
-                        </div>
-                        <div className="flex shrink-0 items-center gap-4">
-                            <span className="rounded-full bg-brand-soft px-3 py-1.5 text-[13px] font-semibold text-brand">
-                                {session.mode === 'question'
-                                    ? `Speak at your own pace · ${formatShort(sectionMs)}`
-                                    : `Section time ${formatShort(sectionMs)}`}
-                            </span>
-                            <button
-                                type="button"
-                                onClick={() => setCollapsed(!collapsed)}
-                                aria-label={collapsed ? 'Show the live transcript' : 'Hide the live transcript'}
-                                aria-pressed={collapsed}
-                                className="grid size-8 place-items-center rounded-lg text-ink hover:bg-canvas"
-                            >
-                                {collapsed ? (
-                                    <PanelRightOpen aria-hidden="true" className="size-5" />
-                                ) : (
-                                    <PanelRightClose aria-hidden="true" className="size-5" />
-                                )}
-                            </button>
-                        </div>
-                    </header>
-
-                    <div className="mt-4 flex min-h-0 flex-1 flex-col">
-                        {session.mode === 'visual' && (
-                            <VisualPanel session={session} steps={steps} index={index} onGo={go} wide={collapsed} />
-                        )}
-                        {session.mode === 'memorized' && (
-                            <MemorizedPanel session={session} steps={steps} index={index} />
-                        )}
-                        {session.mode === 'question' && <QuestionPanel session={session} index={index} />}
+            {/* The layout follows the room the page has (@container), not the window: the sidebar can be full or
+                minimized. The pop-ups stay outside it. */}
+            <div className="@container flex flex-col">
+                <div className="flex items-start justify-between gap-4">
+                    <div className="min-w-0 wrap-break-word">
+                        <h1 className="text-2xl leading-tight text-ink @md:text-[28px]">{session.title}</h1>
+                        <p className="mt-1 text-[13px] text-muted">Solo Practice · {DELIVERY_LABELS[session.mode]}</p>
                     </div>
-
-                    <footer className="mt-5 flex items-center justify-between gap-4">
-                        <Button
-                            variant="neutral"
-                            disabled={index === 0 || phase !== 'live'}
-                            onClick={() => go(index - 1)}
-                        >
-                            Previous
-                        </Button>
-                        <p className="truncate text-[13px] text-muted">{upNext(session, steps, index)}</p>
-                        <Button disabled={phase !== 'live'} onClick={next}>
-                            Next
-                        </Button>
-                    </footer>
-                </section>
-
-                {!collapsed && <TranscriptPanel live={live} />}
-            </div>
-
-            <div className="mt-6">
-                <PartsList
-                    title={session.mode === 'question' ? 'Questions' : 'Your sections'}
-                    parts={parts}
-                    current={step.section}
-                    times={shownTimes}
-                    onGo={goToPart}
-                />
-            </div>
-
-            <div className="mt-4 flex items-center gap-4 rounded-[14px] border border-divider bg-white px-6 py-4">
-                <ShieldCheck aria-hidden="true" className="size-5 shrink-0 text-ink" />
-                <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-ink">
-                        {live.status === 'saving' ? 'Saving your recording…' : 'Your rehearsal is being recorded'}
-                    </p>
-                    <p className="mt-1 text-[13px] text-muted">
-                        Finish when you’re ready to review your recording and feedback.
-                    </p>
+                    <RecordingPill status={live.status} phase={phase} />
                 </div>
-                <Button
-                    variant="secondary"
-                    className="w-[104px] border-brand font-bold"
-                    disabled={phase !== 'live'}
-                    aria-label={`Pause (${MAX_PAUSES - pausesUsed} left)`}
-                    onClick={pause}
+
+                <ol className="mt-4 flex flex-wrap gap-2 text-[13px] font-semibold @max-md:gap-1.5 @max-md:text-[11px] @max-md:*:px-2.5">
+                    <li className="flex items-center gap-1.5 rounded-[13.5px] bg-brand-soft px-4 py-2 text-brand">
+                        <Check aria-hidden="true" className="size-3.5" />
+                        Setup complete
+                    </li>
+                    <li className="flex items-center gap-1.5 rounded-[13.5px] bg-brand-soft px-4 py-2 text-brand">
+                        <Check aria-hidden="true" className="size-3.5" />
+                        Microphone test
+                    </li>
+                    <li aria-current="step" className="rounded-[13.5px] bg-brand px-4 py-2 text-white">
+                        3 Practice
+                    </li>
+                </ol>
+
+                {live.status === 'failed' && (
+                    <Alert
+                        variant="error"
+                        title={live.elapsedMs ? 'The recording stopped' : 'The recording couldn’t start'}
+                        className="mt-4"
+                        actions={
+                            <Button variant="secondary" size="sm" onClick={() => navigate('/practice')}>
+                                Back to Solo Practice
+                            </Button>
+                        }
+                    >
+                        {live.error}
+                    </Alert>
+                )}
+
+                <div className="mt-5">
+                    <RoomStatus live={live} estimateMs={estimateMs} label={progressLabel(session, step)} />
+                </div>
+
+                {/* The transcript sits beside the panel when there's room, else below it. */}
+                <div
+                    className={cn(
+                        'mt-4 grid grid-cols-1 items-stretch gap-4',
+                        !collapsed &&
+                            '@min-[56rem]:grid-cols-[minmax(0,1fr)_360px] @min-[66rem]:grid-cols-[minmax(0,1fr)_480px]',
+                    )}
                 >
-                    Pause ({MAX_PAUSES - pausesUsed})
-                </Button>
-                <Button
-                    className="w-[120px]"
-                    disabled={phase !== 'live'}
-                    loading={phase === 'ending' && live.status === 'saving'}
-                    loadingText="Saving…"
-                    onClick={() => setPhase('finish')}
-                >
-                    Finish
-                </Button>
+                    <section
+                        aria-label={heading.title}
+                        className="flex min-w-0 flex-col rounded-card border border-divider bg-white p-5 @max-md:p-4"
+                    >
+                        <header className="flex items-start justify-between gap-4 @max-xl:flex-col @max-xl:gap-3">
+                            <div className="min-w-0">
+                                <h2 className="text-lg tracking-[-0.01em] text-ink">{heading.title}</h2>
+                                <p className="mt-1 truncate text-[13px] text-muted @max-[66rem]:wrap-break-word @max-[66rem]:whitespace-normal">
+                                    {heading.subtitle}
+                                </p>
+                            </div>
+                            <div className="flex shrink-0 items-center gap-4 @max-xl:w-full @max-xl:justify-between">
+                                <span className="rounded-full bg-brand-soft px-3 py-1.5 text-[13px] font-semibold text-brand">
+                                    {session.mode === 'question'
+                                        ? `Speak at your own pace · ${formatShort(sectionMs)}`
+                                        : `Section time ${formatShort(sectionMs)}`}
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={() => setCollapsed(!collapsed)}
+                                    aria-label={collapsed ? 'Show the live transcript' : 'Hide the live transcript'}
+                                    aria-pressed={collapsed}
+                                    className="grid size-8 place-items-center rounded-lg text-ink hover:bg-canvas mobile:size-11"
+                                >
+                                    {collapsed ? (
+                                        <PanelRightOpen aria-hidden="true" className="size-5" />
+                                    ) : (
+                                        <PanelRightClose aria-hidden="true" className="size-5" />
+                                    )}
+                                </button>
+                            </div>
+                        </header>
+
+                        <div className="mt-4 flex min-h-0 flex-1 flex-col">
+                            {session.mode === 'visual' && (
+                                <VisualPanel session={session} steps={steps} index={index} onGo={go} wide={collapsed} />
+                            )}
+                            {session.mode === 'memorized' && (
+                                <MemorizedPanel session={session} steps={steps} index={index} />
+                            )}
+                            {session.mode === 'question' && <QuestionPanel session={session} index={index} />}
+                        </div>
+
+                        {/* With little room, what's next goes on a line above the two buttons. */}
+                        <footer className="mt-5 flex items-center justify-between gap-4 @max-xl:flex-wrap @max-xl:gap-3 @max-xl:[&>button]:flex-1">
+                            <Button
+                                variant="neutral"
+                                disabled={index === 0 || phase !== 'live'}
+                                onClick={() => go(index - 1)}
+                            >
+                                Previous
+                            </Button>
+                            <p className="truncate text-[13px] text-muted @max-[66rem]:text-center @max-[66rem]:wrap-break-word @max-[66rem]:whitespace-normal @max-xl:order-first @max-xl:basis-full">
+                                {upNext(session, steps, index)}
+                            </p>
+                            <Button disabled={phase !== 'live'} onClick={next}>
+                                Next
+                            </Button>
+                        </footer>
+                    </section>
+
+                    {!collapsed && <TranscriptPanel live={live} />}
+                </div>
+
+                <div className="mt-6">
+                    <PartsList
+                        title={session.mode === 'question' ? 'Questions' : 'Your sections'}
+                        parts={parts}
+                        current={step.section}
+                        times={shownTimes}
+                        onGo={goToPart}
+                    />
+                </div>
+
+                {/* With less room the page is longer, so this stays in reach at the bottom of the screen. */}
+                <div className="mt-4 flex items-center gap-4 rounded-[14px] border border-divider bg-white px-6 py-4 @max-xl:flex-wrap @max-xl:gap-3 @max-md:px-4 @max-md:py-3 [@media(min-height:40rem)]:@max-[66rem]:sticky [@media(min-height:40rem)]:@max-[66rem]:bottom-[calc(var(--tab-bar)+0.5rem)] [@media(min-height:40rem)]:@max-[66rem]:z-10 [@media(min-height:40rem)]:@max-[66rem]:shadow-lg">
+                    <ShieldCheck aria-hidden="true" className="size-5 shrink-0 text-ink" />
+                    <div className="min-w-0 flex-1 @max-xl:basis-[calc(100%-2rem)]">
+                        <p className="text-sm font-semibold text-ink">
+                            {live.status === 'saving' ? 'Saving your recording…' : 'Your rehearsal is being recorded'}
+                        </p>
+                        <p className="mt-1 text-[13px] text-muted @max-md:mt-0 @max-md:text-xs">
+                            Finish when you’re ready to review your recording and feedback.
+                        </p>
+                    </div>
+                    <Button
+                        variant="secondary"
+                        className="w-[104px] border-brand font-bold @max-xl:flex-1"
+                        disabled={phase !== 'live'}
+                        aria-label={`Pause (${MAX_PAUSES - pausesUsed} left)`}
+                        onClick={pause}
+                    >
+                        Pause ({MAX_PAUSES - pausesUsed})
+                    </Button>
+                    <Button
+                        className="w-[120px] @max-xl:flex-1"
+                        disabled={phase !== 'live'}
+                        loading={phase === 'ending' && live.status === 'saving'}
+                        loadingText="Saving…"
+                        onClick={() => setPhase('finish')}
+                    >
+                        Finish
+                    </Button>
+                </div>
             </div>
 
             <CountdownCard
@@ -444,7 +462,10 @@ function RecordingPill({ status, phase }) {
                       : ['bg-canvas text-muted', 'Getting ready'];
     return (
         <span
-            className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold', tone)}
+            className={cn(
+                'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold',
+                tone,
+            )}
         >
             {text === 'Recording' && (
                 <span aria-hidden="true" className="size-1.5 animate-pulse rounded-full bg-[#C34636]" />

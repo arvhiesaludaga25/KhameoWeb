@@ -71,7 +71,7 @@ export default function BasicsStep() {
                     onChange={(event) => change({ title: event.target.value })}
                     placeholder="e.g. Thesis defense run-through"
                     maxLength={120}
-                    className="mt-2 h-11 w-full rounded-xl border border-field bg-white px-4 text-sm text-ink outline-none focus:border-brand"
+                    className="mt-2 h-11 w-full rounded-xl border border-field bg-white px-4 text-sm text-ink outline-none focus:border-brand mobile:text-base"
                 />
 
                 <DurationPicker draft={draft} change={change} />
@@ -84,7 +84,7 @@ export default function BasicsStep() {
                         Couldn’t load your roles.{' '}
                         <button
                             type="button"
-                            className="font-semibold underline"
+                            className="font-semibold underline mobile:-my-3"
                             onClick={() => {
                                 setLoadFailed(false);
                                 setAttempt((count) => count + 1);
@@ -114,7 +114,7 @@ export default function BasicsStep() {
 
                         {role && (
                             <>
-                                <div className="mt-5 flex items-center justify-between">
+                                <div className="mt-5 flex items-center justify-between gap-3 *:last:shrink-0">
                                     <p className="text-sm font-semibold text-ink">Target audiences for {role.name}</p>
                                     <Pill tone="success">
                                         {role.audiences.filter((audience) => audience.selected).length} of{' '}
@@ -184,7 +184,7 @@ function DurationPicker({ draft, change }) {
                                 change({ duration: Number.isNaN(minutes) ? null : minutes });
                             }}
                             aria-label="Custom duration in minutes"
-                            className="h-9 w-20 rounded-xl border border-field bg-white px-3 text-sm text-ink outline-none focus:border-brand"
+                            className="h-9 w-20 rounded-xl border border-field bg-white px-3 text-sm text-ink outline-none focus:border-brand mobile:h-11 mobile:text-base"
                         />
                         minutes (up to {MAX_DURATION})
                     </label>

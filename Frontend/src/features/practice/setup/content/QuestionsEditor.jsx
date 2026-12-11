@@ -17,8 +17,11 @@ import { generateQuestions } from '../setup.api';
 import { AI_QUESTIONS, selectedAudiences } from '../setupDraft';
 
 const fieldClass =
-    'w-full rounded-xl border border-field bg-white px-4 text-sm text-ink outline-none focus:border-brand';
-const iconButton = 'grid size-8 place-items-center rounded-lg text-muted hover:bg-canvas disabled:opacity-30';
+    'w-full rounded-xl border border-field bg-white px-4 text-sm text-ink outline-none focus:border-brand mobile:text-base';
+const iconButton =
+    'grid size-8 shrink-0 place-items-center rounded-lg text-muted hover:bg-canvas disabled:opacity-30 mobile:size-11';
+// A question fills the rest of its line. On phones that leaves Edit and Delete on a line of their own.
+const questionSize = 'min-w-0 flex-1 wrap-break-word @max-md:basis-[calc(100%-5rem)]';
 
 export default function QuestionsEditor({ draft, setContent }) {
     const { content } = draft;
@@ -116,7 +119,7 @@ export default function QuestionsEditor({ draft, setContent }) {
                     />
                 </label>
 
-                <div className="mt-4 flex flex-wrap items-center justify-end gap-3">
+                <div className="mt-4 flex flex-wrap items-center justify-end gap-3 @max-md:justify-between @max-md:gap-x-2 @max-md:[&>button]:w-full">
                     <span className="text-xs text-ink">How many questions to generate?</span>
                     <div className="flex items-center gap-1" role="group" aria-label="Questions to generate">
                         <button
@@ -152,25 +155,25 @@ export default function QuestionsEditor({ draft, setContent }) {
                         Generate with AI
                     </Button>
                 </div>
-                <p className="mt-1 text-right text-[11px] text-muted">
+                <p className="mt-1 text-right text-[11px] text-muted @max-md:mt-2 @max-md:text-center">
                     {left === 0
                         ? `You’ve used all ${AI_QUESTIONS} AI questions for this setup. Add your own below.`
                         : `${left} of ${AI_QUESTIONS} AI questions left · new ones are added to your list`}
                 </p>
                 {!content.topic.trim() && left > 0 && (
-                    <p className="mt-1 text-right text-[11px] text-muted">Add a topic to generate questions.</p>
+                    <p className="mt-1 text-right text-[11px] text-muted @max-md:text-center">Add a topic to generate questions.</p>
                 )}
                 {generateError && <FieldError className="mt-2">{generateError}</FieldError>}
             </Panel>
 
-            <form onSubmit={addOwn} className="flex gap-2">
+            <form onSubmit={addOwn} className="flex gap-2 @max-md:flex-col">
                 <input
                     value={text}
                     onChange={(event) => setText(event.target.value)}
                     placeholder="Type your own question and press Enter"
                     aria-label="Your own question"
                     maxLength={300}
-                    className={cn(fieldClass, 'h-11')}
+                    className={cn(fieldClass, 'h-11 shrink-0 @md:shrink')}
                 />
                 <Button type="submit" size="sm" className="h-11" disabled={!text.trim()}>
                     Add question
@@ -198,7 +201,7 @@ export default function QuestionsEditor({ draft, setContent }) {
                                     setDragId(null);
                                 }}
                                 className={cn(
-                                    'flex items-center gap-2 rounded-xl border border-divider bg-white px-3 py-2',
+                                    'flex items-center gap-2 rounded-xl border border-divider bg-white px-3 py-2 @max-md:flex-wrap @max-md:gap-y-0',
                                     dragId === question.id && 'opacity-50',
                                 )}
                             >
@@ -243,10 +246,13 @@ export default function QuestionsEditor({ draft, setContent }) {
                                         }}
                                         onBlur={() => setEditingId(null)}
                                         aria-label={`Question ${index + 1}`}
-                                        className="h-9 flex-1 rounded-lg border border-brand bg-white px-3 text-sm text-ink outline-none"
+                                        className={cn(
+                                            questionSize,
+                                            'h-9 rounded-lg border border-brand bg-white px-3 text-sm text-ink outline-none mobile:h-11 mobile:text-base',
+                                        )}
                                     />
                                 ) : (
-                                    <div className="flex-1">
+                                    <div className={questionSize}>
                                         <p className={cn('text-sm', question.text.trim() ? 'text-ink' : 'text-danger')}>
                                             {question.text.trim() || 'Empty question: write it or delete it'}
                                         </p>
@@ -260,7 +266,7 @@ export default function QuestionsEditor({ draft, setContent }) {
                                     type="button"
                                     aria-label={`Edit question ${index + 1}`}
                                     onClick={() => setEditingId(question.id)}
-                                    className={iconButton}
+                                    className={cn(iconButton, 'ml-auto')}
                                 >
                                     <Pencil aria-hidden="true" className="size-4" />
                                 </button>

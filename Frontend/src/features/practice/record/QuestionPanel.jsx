@@ -15,10 +15,10 @@ function Question({ question, number }) {
     const [hintShown, setHintShown] = useState(false);
 
     return (
-        <div className="flex min-h-[358px] flex-1 flex-col rounded-xl bg-[#F3F2EF] px-7 py-7">
-            <div className="grid grid-cols-3 items-center">
+        <div className="flex min-h-[358px] flex-1 flex-col rounded-xl bg-[#F3F2EF] px-7 py-7 @max-xl:min-h-72 @max-md:px-4 @max-md:py-5">
+            <div className="grid grid-cols-3 items-center @max-md:grid-cols-2">
                 <p className="text-xs font-semibold tracking-wide text-brand-dark uppercase">Start anywhere</p>
-                <p className="text-center text-xs tracking-wide text-muted uppercase">
+                <p className="text-center text-xs tracking-wide text-muted uppercase @max-md:text-right">
                     Question {String(number).padStart(2, '0')}
                 </p>
                 {question.hint ? (
@@ -28,6 +28,7 @@ function Question({ question, number }) {
                         aria-expanded={hintShown}
                         className={cn(
                             'ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] text-muted',
+                            '@max-md:mt-3 @max-md:mr-auto @max-md:ml-0', // under the two labels on phones
                             hintShown ? 'bg-divider' : 'border border-line bg-white hover:bg-canvas',
                         )}
                     >
@@ -39,7 +40,7 @@ function Question({ question, number }) {
                 )}
             </div>
 
-            <h3 className="mt-6 text-[28px] leading-[1.25] text-ink">{question.text}</h3>
+            <h3 className="mt-6 text-[28px] leading-[1.25] text-ink @max-xl:mt-5 @max-xl:text-[22px]">{question.text}</h3>
 
             {hintShown && (
                 <div role="note" className="mt-6 max-w-[360px] rounded-lg bg-accent-soft px-4 py-4">

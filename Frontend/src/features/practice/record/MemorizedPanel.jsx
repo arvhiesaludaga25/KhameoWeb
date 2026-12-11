@@ -8,12 +8,12 @@ export default function MemorizedPanel({ session, steps, index }) {
     const section = session.sections[steps[index].section];
 
     return (
-        <div className="min-h-[358px] flex-1 rounded-xl bg-[#F3F2EF] px-7 py-7">
+        <div className="min-h-[358px] flex-1 rounded-xl bg-[#F3F2EF] px-7 py-7 @max-xl:min-h-0 @max-md:px-4 @max-md:py-5">
             <div className="flex items-center justify-between gap-4 border-b border-divider pb-4">
                 <p className="text-xs font-semibold tracking-wide text-brand-dark uppercase">
                     {section.title} · Key points
                 </p>
-                <Pill tone="solid" className="bg-brand-dark text-[11px]">
+                <Pill tone="solid" className="shrink-0 bg-brand-dark text-[11px]">
                     Memorized
                 </Pill>
             </div>

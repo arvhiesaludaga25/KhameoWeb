@@ -21,7 +21,10 @@ export default function VisualPanel({ session, steps, index, onGo, wide }) {
                     {total} {total === 1 ? 'slide' : 'slides'} · on slide {index + 1} of {total}
                 </span>
             </p>
-            <ol className={cn('mt-2 grid gap-2', wide ? 'grid-cols-11' : 'grid-cols-7')} aria-label="All slides">
+            <ol
+                className={cn('mt-2 grid grid-cols-4 gap-2 @md:grid-cols-5 @xl:grid-cols-7', wide && '@min-[60rem]:grid-cols-11')}
+                aria-label="All slides"
+            >
                 {steps.map((step, stepIndex) => {
                     const thumb = session.sections[step.section].slides[step.item];
                     const now = stepIndex === index;
@@ -71,10 +74,10 @@ function Slide({ slide, large = false }) {
         <div
             className={cn(
                 'flex size-full flex-col items-center bg-brand-soft text-center',
-                large ? 'justify-center p-6' : 'justify-end px-1.5 pt-5 pb-1.5',
+                large ? 'justify-center p-6 @max-md:p-4' : 'justify-end px-1.5 pt-5 pb-1.5',
             )}
         >
-            <span className={cn('font-display text-brand-dark', large ? 'text-3xl' : 'w-full truncate text-[9px]')}>
+            <span className={cn('font-display text-brand-dark', large ? 'text-3xl @max-md:text-xl' : 'w-full truncate text-[9px]')}>
                 {slide.title}
             </span>
             {large && <span className="mt-2 text-sm text-muted">Slide {slide.number}</span>}

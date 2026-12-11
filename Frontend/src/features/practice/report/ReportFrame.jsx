@@ -29,8 +29,10 @@ export function ReportLoader({ children }) {
     if (error?.response?.status === 409) return <Navigate to={`/practice/${sessionId}/evaluating`} replace />;
     if (error?.response?.status === 404) return <Navigate to="/practice" replace />;
 
+    // The layout follows the room the page has (@container), not the window: the sidebar can be full or minimized.
+    // mobile:…min-h-11: on phones and tablets every button and link is at least 44px tall.
     return (
-        <section>
+        <section className="@container mobile:[&_:is(a,button)]:min-h-11">
             <LoadState loading={loading} error={error} onRetry={reload}>
                 {report && children(report)}
             </LoadState>
@@ -51,18 +53,18 @@ export function ReportHeader({ report, part = null }) {
             : `${count} of ${count} sections delivered`;
     const tab = (isActive) =>
         cn(
-            'rounded-full px-3 py-1.5 text-[13px] font-semibold',
+            'inline-flex items-center rounded-full px-3 py-1.5 text-[13px] font-semibold',
             isActive ? 'bg-brand-dark text-white' : 'text-brand hover:bg-brand-soft',
         );
 
     return (
         <>
             <header className="flex flex-wrap items-start justify-between gap-4">
-                <div className="min-w-0">
-                    <h1 className="text-[32px] leading-tight tracking-[-0.02em] text-ink">{report.title}</h1>
+                <div className="min-w-0 wrap-break-word">
+                    <h1 className="text-[28px] leading-tight @md:text-[32px] tracking-[-0.02em] text-ink">{report.title}</h1>
                     <p className="mt-1 text-[13px] text-muted">{SUBTITLE[report.mode](report)}</p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 @max-md:w-full @max-md:justify-between">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-3 py-1.5 text-[13px] font-semibold text-success">
                         <Check aria-hidden="true" className="size-3.5" />
                         {report.mode === 'question' ? 'Simulation complete' : 'Rehearsal complete'}

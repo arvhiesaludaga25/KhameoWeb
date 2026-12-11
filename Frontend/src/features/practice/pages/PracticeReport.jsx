@@ -29,7 +29,7 @@ function Overall({ report }) {
             <title>{`Report · ${report.title} · Khameo`}</title>
             <ReportHeader report={report} />
 
-            <div className="mt-4 grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
+            <div className="mt-4 grid grid-cols-1 gap-4 @min-[40rem]:grid-cols-[220px_minmax(0,1fr)] @min-[60rem]:grid-cols-[280px_minmax(0,1fr)]">
                 <section className="rounded-card bg-brand-soft p-5" aria-label="Overall practice score">
                     <p className="text-sm font-semibold text-brand">Overall practice score</p>
                     <p className="mt-3 font-display text-[56px] leading-none text-ink">
@@ -73,7 +73,10 @@ function Overall({ report }) {
                 </section>
             </div>
 
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="The four pillars">
+            <ul
+                className="mt-4 grid grid-cols-1 gap-4 @md:grid-cols-2 @min-[60rem]:grid-cols-4"
+                aria-label="The four pillars"
+            >
                 {report.pillars.map((pillar) => (
                     <li key={pillar.id} className="rounded-card border border-divider bg-white px-4 py-4">
                         <div className="flex items-baseline justify-between gap-3">
@@ -99,8 +102,9 @@ function Overall({ report }) {
                 </section>
             )}
 
-            <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
-                <section className="rounded-card border border-divider bg-white p-5">
+            <div className="mt-4 grid grid-cols-1 items-start gap-4 @min-[60rem]:grid-cols-[minmax(0,1fr)_360px]">
+                {/* @container: a table with 576px of room, else one card per section (or question). */}
+                <section className="@container rounded-card border border-divider bg-white p-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <h2 className="text-lg tracking-[-0.01em] text-ink">Your {count === 5 ? 'five' : count} {word}</h2>
                         <p className="text-xs text-muted">
@@ -108,8 +112,8 @@ function Overall({ report }) {
                             Select a {partWord(report.mode)} to review
                         </p>
                     </div>
-                    <table className="mt-4 w-full text-left text-sm">
-                        <thead className="text-xs text-muted">
+                    <table className="mt-4 w-full text-left text-sm @max-xl:block">
+                        <thead className="text-xs text-muted @max-xl:hidden">
                             <tr className="border-b border-divider">
                                 <th scope="col" className="w-8 pb-3 font-normal">
                                     <span className="sr-only">Number</span>
@@ -128,17 +132,20 @@ function Overall({ report }) {
                                 </th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody className="@max-xl:block @max-xl:space-y-3">
                             {report.parts.map((part) => {
                                 const used = part.end_ms - part.start_ms;
                                 const plan = versusPlan(used, part.plan_ms);
                                 return (
-                                    <tr key={part.index} className="border-b border-divider last:border-0">
+                                    <tr
+                                        key={part.index}
+                                        className="border-b border-divider last:border-0 @max-xl:grid @max-xl:grid-cols-[1rem_minmax(0,1fr)] @max-xl:gap-x-2 @max-xl:gap-y-2.5 @max-xl:rounded-xl @max-xl:border @max-xl:p-4 @max-xl:last:border @max-xl:*:p-0"
+                                    >
                                         <td className="py-4 align-top font-semibold text-ink">{part.index + 1}</td>
                                         <td className="py-4 pr-4 align-top">
                                             <Link
                                                 to={`${base}/${part.index + 1}`}
-                                                className="font-semibold text-ink hover:text-brand hover:underline"
+                                                className="font-semibold text-ink hover:text-brand hover:underline mobile:-my-3 mobile:inline-block mobile:py-3"
                                             >
                                                 {part.question ?? part.title}
                                             </Link>
@@ -146,22 +153,24 @@ function Overall({ report }) {
                                         </td>
                                         <td
                                             className={cn(
-                                                'py-4 align-top tabular-nums',
+                                                'py-4 align-top tabular-nums @max-xl:col-span-2 @max-xl:flex @max-xl:justify-between',
                                                 plan.state === 'over' ? 'font-semibold text-[#B84A0F]' : 'text-ink',
                                             )}
                                         >
+                                            <CardLabel>{report.mode === 'question' ? 'Duration' : 'Time vs plan'}</CardLabel>
                                             {report.mode === 'question' ? stamp(used) : plan.text}
                                         </td>
-                                        <td className="py-4 align-top">
+                                        <td className="py-4 align-top @max-xl:col-span-2 @max-xl:flex @max-xl:items-center @max-xl:gap-3">
+                                            <CardLabel>Score / 100</CardLabel>
                                             <span className="font-semibold text-brand tabular-nums">{part.score}</span>
-                                            <div className="mt-1.5 h-1 w-20 overflow-hidden rounded-full bg-divider">
+                                            <div className="mt-1.5 h-1 w-20 overflow-hidden rounded-full bg-divider @max-xl:order-1 @max-xl:mt-0">
                                                 <div className="h-full rounded-full bg-brand-dark" style={{ width: `${part.score}%` }} />
                                             </div>
                                         </td>
-                                        <td className="py-4 text-right align-top">
+                                        <td className="py-4 text-right align-top @max-xl:col-span-2">
                                             <Link
                                                 to={`${base}/${part.index + 1}`}
-                                                className="inline-flex items-center gap-1 text-[13px] font-semibold text-brand hover:underline"
+                                                className="inline-flex items-center gap-1 text-[13px] font-semibold text-brand hover:underline @max-xl:w-full @max-xl:justify-center @max-xl:rounded-full @max-xl:border @max-xl:border-line @max-xl:py-2 @xl:mobile:-my-3"
                                                 aria-label={`Review ${part.title}`}
                                             >
                                                 Review
@@ -175,7 +184,7 @@ function Overall({ report }) {
                     </table>
                 </section>
 
-                <div className="space-y-4">
+                <div className="grid grid-cols-1 gap-4 @min-[40rem]:@max-[60rem]:grid-cols-2">
                     <section className="rounded-card border border-divider bg-white p-5">
                         <h2 className="text-lg tracking-[-0.01em] text-ink">What to carry forward</h2>
                         <ul className="mt-3 space-y-4">
@@ -213,7 +222,7 @@ function Overall({ report }) {
                     <h2 className="text-lg tracking-[-0.01em] text-ink">{report.next_step.title}</h2>
                     <p className="mt-1 text-[13px] text-muted">{report.next_step.text}</p>
                 </div>
-                <div className="flex shrink-0 gap-3">
+                <div className="flex shrink-0 gap-3 @max-[66rem]:max-w-full @max-[66rem]:flex-wrap @max-[66rem]:*:h-auto @max-[66rem]:*:min-h-11 @max-[66rem]:*:py-2 @max-[66rem]:*:whitespace-normal @max-xl:w-full @max-xl:*:flex-auto">
                     <Button variant="neutral" to={`${base}/${next.index + 1}`}>
                         Review {report.mode === 'question' ? `question ${next.index + 1}` : next.title}
                     </Button>
@@ -224,6 +233,11 @@ function Overall({ report }) {
             </section>
         </>
     );
+}
+
+/** The column's name in front of a value, while the table's rows are cards and its headings are hidden. */
+function CardLabel({ children }) {
+    return <span className="mr-auto hidden font-normal text-muted @max-xl:inline">{children}</span>;
 }
 
 /** The line under each section or question in the table. */

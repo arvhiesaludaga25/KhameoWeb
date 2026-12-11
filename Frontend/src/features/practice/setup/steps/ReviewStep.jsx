@@ -58,7 +58,7 @@ export default function ReviewStep() {
 
     if (scheduled) {
         return (
-            <Panel className="mx-auto mt-10 max-w-[520px] text-center">
+            <Panel className="mx-auto mt-10 max-w-[520px] text-center mobile:mt-4">
                 <CircleCheck aria-hidden="true" className="mx-auto size-10 text-success" />
                 <h2 className="mt-3 text-xl text-ink">Session scheduled</h2>
                 <p className="mt-2 text-sm text-muted">
@@ -89,7 +89,10 @@ export default function ReviewStep() {
                     title="Your setup isn’t finished"
                     className="mb-4"
                     actions={
-                        <Link to={stepUrl(brokenStep, flow.setupUrl)} className="font-semibold text-brand hover:underline">
+                        <Link
+                            to={stepUrl(brokenStep, flow.setupUrl)}
+                            className="inline-flex items-center font-semibold text-brand hover:underline"
+                        >
                             Go to step {brokenStep + 1}
                         </Link>
                     }
@@ -103,7 +106,7 @@ export default function ReviewStep() {
                 </Alert>
             )}
 
-            <div className="grid grid-cols-2 items-start gap-4">
+            <div className="grid items-start gap-4 @min-[40rem]:grid-cols-2">
                 <Panel title="Your session">
                     <dl className="mt-3 divide-y divide-divider border-t border-divider">
                         {rows.map(([label, value]) => (
@@ -198,7 +201,7 @@ function ScheduleForm({ schedule, onChange, problem, disabled, sending, onSubmit
     }
 
     const inputClass =
-        'h-10 rounded-xl border border-field bg-white px-3 text-sm text-ink outline-none focus:border-brand';
+        'h-10 rounded-xl border border-field bg-white px-3 text-sm text-ink outline-none focus:border-brand mobile:h-11 mobile:text-base';
 
     return (
         <div className="mt-4">

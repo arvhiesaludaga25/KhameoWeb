@@ -76,7 +76,12 @@ export default function VoiceCheck({ onHeard, onDevice, initialDeviceId = '' }) 
     }, [test.deviceId, onDevice]);
 
     return (
-        <Panel title="Let’s make sure we can hear you" action={<MicAccess test={test} onAllow={tester.allow} />}>
+        // The page around it is a @container, so it fits the column it's in.
+        <Panel
+            title="Let’s make sure we can hear you"
+            action={<MicAccess test={test} onAllow={tester.allow} />}
+            headerClassName="@max-md:flex-col @max-md:gap-3"
+        >
             {problem && (
                 <Alert
                     variant="error"
@@ -110,7 +115,7 @@ export default function VoiceCheck({ onHeard, onDevice, initialDeviceId = '' }) 
                         value={test.deviceId}
                         onChange={(event) => tester.setDevice(event.target.value)}
                         disabled={!granted || testing}
-                        className="h-full flex-1 bg-transparent text-xs text-ink outline-none"
+                        className="h-full min-w-0 flex-1 bg-transparent text-xs text-ink outline-none mobile:text-base"
                     >
                         <option value="">
                             {granted
@@ -128,7 +133,7 @@ export default function VoiceCheck({ onHeard, onDevice, initialDeviceId = '' }) 
                 </span>
             </label>
 
-            <div className="mt-4 rounded-xl bg-canvas px-6 py-6 text-center">
+            <div className="mt-4 rounded-xl bg-canvas px-6 py-6 text-center @max-md:px-4">
                 <span className="mx-auto grid size-10 place-items-center rounded-full bg-brand-soft text-brand">
                     <Mic aria-hidden="true" className="size-5" />
                 </span>
@@ -138,7 +143,7 @@ export default function VoiceCheck({ onHeard, onDevice, initialDeviceId = '' }) 
                 <TestStatus test={test} onStart={tester.startTest} onFinish={tester.finishTest} />
             </div>
 
-            <div className="mt-4 flex items-center gap-3">
+            <div className="mt-4 flex items-center gap-3 @max-md:flex-wrap @max-md:[&>button]:flex-auto">
                 <Button
                     variant="secondary"
                     size="sm"
@@ -168,7 +173,7 @@ export default function VoiceCheck({ onHeard, onDevice, initialDeviceId = '' }) 
                     <Repeat aria-hidden="true" className="size-4" />
                     Repeat test
                 </Button>
-                <div className="text-xs">
+                <div className="text-xs @max-md:basis-full">
                     <p className="font-semibold text-ink">{clipLabel(test)}</p>
                     {test.playError ? (
                         <p role="alert" className="text-[11px] text-danger">
@@ -181,7 +186,7 @@ export default function VoiceCheck({ onHeard, onDevice, initialDeviceId = '' }) 
             </div>
 
             <p className="mt-4 flex items-center gap-1.5 text-[11px] text-muted">
-                <ShieldCheck aria-hidden="true" className="size-3.5" />
+                <ShieldCheck aria-hidden="true" className="size-3.5 shrink-0" />
                 This test won’t be included in your session. Recording starts only when you’re ready.
             </p>
         </Panel>
@@ -228,7 +233,7 @@ function TestStatus({ test, onStart, onFinish }) {
 
     if (test.phase === 'testing') {
         return (
-            <div className="mt-4 flex items-center justify-center gap-3">
+            <div className="mt-4 flex items-center justify-center gap-3 @max-md:flex-wrap @max-md:[&>button]:w-full">
                 <span className="flex items-center gap-1.5 text-xs font-semibold text-danger">
                     <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-danger" />
                     {formatSeconds(test.elapsedMs / 1000)}

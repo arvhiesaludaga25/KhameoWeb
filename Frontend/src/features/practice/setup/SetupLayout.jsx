@@ -79,14 +79,14 @@ export default function SetupLayout({ flow }) {
 
     if (startFailed) {
         return (
-            <Panel className="mx-auto mt-10 max-w-[520px]">
+            <Panel className="mx-auto mt-10 max-w-[520px] mobile:mt-4 mobile:[&_a]:min-h-11">
                 <Alert
                     variant="error"
                     title={templateId || criteriaId ? 'This template isn’t available' : 'This setup isn’t available'}
                 >
                     It may have been deleted. You can start a new session instead.
                 </Alert>
-                <div className="mt-4 flex gap-2">
+                <div className="mt-4 flex flex-wrap gap-2 max-sm:*:flex-auto">
                     <Button
                         to={flow.setupUrl}
                         size="sm"
@@ -107,7 +107,7 @@ export default function SetupLayout({ flow }) {
 
     if (!draft) {
         return (
-            <Panel className="mx-auto mt-10 max-w-[520px]">
+            <Panel className="mx-auto mt-10 max-w-[520px] mobile:mt-4">
                 <p role="status" className="py-6 text-center text-sm text-muted">
                     {templateId || criteriaId ? 'Loading your template…' : 'Loading your setup…'}
                 </p>
@@ -117,13 +117,16 @@ export default function SetupLayout({ flow }) {
 
     const problem = stepProblem(index, draft);
 
+    // The steps follow the room the page has (@container), not the window: the sidebar can be full or minimized.
+    // mobile:…min-h-11: on phones and tablets every button and link is at least 44px tall (check boxes, switches
+    // and the ⋮ on a slide keep their size and get a bigger area to tap instead).
     return (
-        <section className="flex min-h-[calc(100dvh-4rem)] flex-col mobile:min-h-[calc(100dvh-var(--top-bar)-3rem-var(--tab-bar))]">
+        <section className="@container flex min-h-[calc(100dvh-4rem)] flex-col mobile:min-h-[calc(100dvh-var(--top-bar)-3rem-var(--tab-bar))] mobile:[&_:is(a,button):not([role=checkbox],[role=switch],[aria-haspopup=menu])]:min-h-11">
             <title>{isReview ? 'Review · Khameo' : 'Set up your session · Khameo'}</title>
 
             <header className="flex items-start justify-between gap-4">
                 <div>
-                    <h1 className="text-[32px] leading-tight text-ink">
+                    <h1 className="text-2xl leading-tight text-ink @md:text-[32px]">
                         {isReview ? 'Review' : 'Set up your session'}
                     </h1>
                     <p className="mt-1 text-sm font-semibold text-muted">

@@ -68,7 +68,10 @@ function PartReport({ report, index }) {
             <title>{`${part.title} · Report · ${report.title} · Khameo`}</title>
             <ReportHeader report={report} part={index} />
 
-            <ol className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3" aria-label={`${Word} reports`}>
+            <ol
+                className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3 @max-md:grid-cols-1 @max-md:gap-2"
+                aria-label={`${Word} reports`}
+            >
                 {report.parts.map((item) => {
                     const here = item.index === index;
                     return (
@@ -81,7 +84,7 @@ function PartReport({ report, index }) {
                                     here ? 'border-brand bg-brand-soft' : 'border-divider bg-white hover:border-brand/40',
                                 )}
                             >
-                                <span className="block truncate text-sm font-semibold text-ink">
+                                <span className="block truncate text-sm font-semibold text-ink @max-[66rem]:wrap-break-word @max-[66rem]:whitespace-normal">
                                     {item.index + 1} {item.title}
                                 </span>
                                 <span className="mt-1.5 block text-xs text-muted">
@@ -97,7 +100,9 @@ function PartReport({ report, index }) {
             <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
                 <div className="min-w-0">
                     <p className="text-sm font-semibold text-brand">{eyebrow}</p>
-                    <h2 className="mt-1 text-[28px] leading-tight tracking-[-0.02em] text-ink">{part.question ?? part.title}</h2>
+                    <h2 className="mt-1 text-2xl leading-tight tracking-[-0.02em] text-ink @md:text-[28px]">
+                        {part.question ?? part.title}
+                    </h2>
                 </div>
                 <p className="text-[13px] text-muted tabular-nums">
                     {stamp(part.start_ms)}–{stamp(part.end_ms)} · {clock(used)} of {clock(part.plan_ms)}
@@ -105,8 +110,10 @@ function PartReport({ report, index }) {
                 </p>
             </div>
 
-            <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-                <div className="space-y-4">
+            {/* Two columns with 896px of room. With less, the first one goes above the second: on tablets the
+                evaluation sits beside the score and the tips. */}
+            <div className="mt-4 grid grid-cols-1 items-start gap-4 @4xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+                <div className="grid grid-cols-1 gap-4 @min-[40rem]:@max-4xl:grid-cols-2 @min-[40rem]:@max-4xl:grid-rows-[auto_auto_1fr] @min-[40rem]:@max-4xl:items-start">
                     <section className="flex gap-6 rounded-card border border-divider bg-white p-5">
                         <div className="shrink-0">
                             <p className="font-display text-[48px] leading-none text-ink">{part.score}</p>
@@ -128,7 +135,7 @@ function PartReport({ report, index }) {
                         </div>
                     </section>
 
-                    <section className="rounded-card border border-divider bg-white p-5">
+                    <section className="rounded-card border border-divider bg-white p-5 @min-[40rem]:@max-4xl:col-start-2 @min-[40rem]:@max-4xl:row-span-3 @min-[40rem]:@max-4xl:row-start-1">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <h3 className="text-lg tracking-[-0.01em] text-ink">
                                 {isQuestion ? 'Communication rubric' : `${Word} evaluation`}
@@ -178,7 +185,7 @@ function PartReport({ report, index }) {
                     </section>
                 </div>
 
-                <div className="space-y-4">
+                <div className="min-w-0 space-y-4">
                     {report.mode === 'visual' && part.slides.length > 0 && (
                         <SlidePreview part={part} current={slideAt} onPick={(slide) => playAt(part.slides[slide].start_ms)} />
                     )}
@@ -228,7 +235,7 @@ function PartReport({ report, index }) {
                         </div>
                     </section>
 
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 @lg:grid-cols-2">
                         <Moment
                             icon={Check}
                             title="What worked"
@@ -251,12 +258,14 @@ function PartReport({ report, index }) {
                 aria-label={`${Word} navigation`}
                 className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-divider pt-5"
             >
-                <Button variant="neutral" to={base}>
+                <Button variant="neutral" to={base} className="@max-xl:order-last @max-xl:w-full">
                     <ArrowLeft aria-hidden="true" className="size-4" />
                     Overall report
                 </Button>
-                <p className="text-[13px] text-muted">{next ? `Next: ${next.title}` : `This is the last ${word}`}</p>
-                <div className="flex gap-3">
+                <p className="text-[13px] text-muted @max-3xl:order-first @max-3xl:basis-full @max-3xl:text-center">
+                    {next ? `Next: ${next.title}` : `This is the last ${word}`}
+                </p>
+                <div className="flex gap-3 @max-xl:w-full @max-xl:*:flex-1 @max-md:gap-2 @max-md:*:px-2">
                     <Button variant="neutral" to={previous ? `${base}/${index}` : undefined} disabled={!previous}>
                         <ArrowLeft aria-hidden="true" className="size-4" />
                         Previous {word}
@@ -337,7 +346,7 @@ function SlidePreview({ part, current, onPick }) {
                 ) : (
                     <p className="px-6 text-center font-display text-2xl text-brand-dark">{slide.title}</p>
                 )}
-                <span className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs text-ink">
+                <span className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs text-ink @max-xl:top-2 @max-xl:left-2 @max-xl:mr-2 @max-xl:rounded-lg @max-xl:px-2">
                     Slide {slide.number} · {slide.title} · {stamp(slide.start_ms)} to {stamp(slide.end_ms)}
                 </span>
             </div>
@@ -393,7 +402,7 @@ function Moment({ icon: Icon, title, moment, onPlay, className }) {
                 <button
                     type="button"
                     onClick={() => onPlay(moment.at_ms)}
-                    className="tabular-nums hover:underline"
+                    className="tabular-nums hover:underline mobile:-my-3"
                     aria-label={`Play from ${stamp(moment.at_ms)}`}
                 >
                     {stamp(moment.at_ms)}

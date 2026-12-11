@@ -35,9 +35,9 @@ import {
 import SlideGrid from './SlideGrid';
 
 const iconButton =
-    'grid size-8 place-items-center rounded-lg text-muted hover:bg-canvas hover:text-ink disabled:pointer-events-none disabled:opacity-30';
+    'grid size-8 place-items-center rounded-lg text-muted hover:bg-canvas hover:text-ink disabled:pointer-events-none disabled:opacity-30 mobile:size-11';
 const barButton =
-    'inline-flex h-8 items-center gap-1 rounded-full border border-white/30 px-3 text-xs font-semibold text-white hover:bg-white/10 disabled:opacity-40';
+    'inline-flex h-8 items-center justify-center gap-1 rounded-full border border-white/30 px-3 text-xs font-semibold text-white hover:bg-white/10 disabled:opacity-40';
 
 /**
  * kind: 'slides' (visual outlines) or 'points' (memorized script).
@@ -179,6 +179,8 @@ export default function SectionEditor({ kind, sections, slides, removed, onChang
                     {plural(sections.length, 'section')} · {plural(itemCount, isSlides ? 'slide' : 'word')}
                 </Pill>
             }
+            className="@max-md:p-4"
+            headerClassName="@max-md:flex-col @max-md:gap-3"
         >
             <div role="tablist" aria-label="Sections or removed" className="mt-4 flex gap-1 rounded-xl bg-canvas p-1">
                 <TabButton selected={view === 'sections'} onClick={() => setView('sections')}>
@@ -190,8 +192,10 @@ export default function SectionEditor({ kind, sections, slides, removed, onChang
             </div>
 
             {lastChange && (
-                <div className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-canvas px-3 py-2 text-xs text-ink">
-                    <span className="truncate">{lastChange.label}</span>
+                <div className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-canvas px-3 py-2 text-xs text-ink mobile:py-1">
+                    <span className="truncate @max-[66rem]:wrap-break-word @max-[66rem]:whitespace-normal">
+                        {lastChange.label}
+                    </span>
                     <button
                         type="button"
                         onClick={undo}
@@ -266,13 +270,13 @@ export default function SectionEditor({ kind, sections, slides, removed, onChang
                                         drag?.type === 'section' && drag.id === section.id && 'opacity-50',
                                     )}
                                 >
-                                    {/* The whole header drags the section. */}
+                                    {/* The whole header drags the section. On phones the buttons get a line of their own. */}
                                     <div
                                         draggable={renamingId !== section.id}
                                         onDragStart={() => setDrag({ type: 'section', id: section.id })}
                                         onDragEnd={() => setDrag(null)}
                                         className={cn(
-                                            'flex cursor-grab items-center gap-2 rounded-t-xl px-3 py-2.5',
+                                            'flex cursor-grab items-center gap-2 rounded-t-xl px-3 py-2.5 @max-md:flex-wrap @max-md:gap-y-0 @max-md:pb-1',
                                             isSelected && 'bg-accent-soft',
                                         )}
                                     >
@@ -299,7 +303,8 @@ export default function SectionEditor({ kind, sections, slides, removed, onChang
                                             aria-label={`Highlight ${nameOf(section)}`}
                                             onClick={() => toggleSelected('sections', section.id)}
                                             className={cn(
-                                                'grid size-5 shrink-0 place-items-center rounded-md border',
+                                                'relative grid size-5 shrink-0 place-items-center rounded-md border',
+                                                'mobile:after:absolute mobile:after:-inset-x-2 mobile:after:-inset-y-3',
                                                 isSelected
                                                     ? 'border-accent bg-accent text-ink'
                                                     : 'border-line bg-white',
@@ -309,7 +314,7 @@ export default function SectionEditor({ kind, sections, slides, removed, onChang
                                         </button>
                                         <span className="w-4 text-sm font-semibold text-ink">{index + 1}</span>
 
-                                        <div className="min-w-0 flex-1">
+                                        <div className="min-w-0 flex-1 @max-md:basis-[calc(100%-5rem)]">
                                             {renamingId === section.id ? (
                                                 <input
                                                     autoFocus
@@ -324,12 +329,13 @@ export default function SectionEditor({ kind, sections, slides, removed, onChang
                                                     }}
                                                     onBlur={() => setRenamingId(null)}
                                                     aria-label={`Section ${index + 1} name`}
-                                                    className="h-8 w-full cursor-text rounded-lg border border-brand bg-white px-2.5 text-sm font-semibold text-ink outline-none"
+                                                    className="h-8 w-full cursor-text rounded-lg border border-brand bg-white px-2.5 text-sm font-semibold text-ink outline-none mobile:h-11 mobile:text-base"
                                                 />
                                             ) : (
                                                 <p
                                                     className={cn(
                                                         'truncate text-sm font-semibold',
+                                                        '@max-[66rem]:wrap-break-word @max-[66rem]:whitespace-normal',
                                                         section.title.trim() ? 'text-ink' : 'text-danger',
                                                     )}
                                                 >
@@ -341,7 +347,7 @@ export default function SectionEditor({ kind, sections, slides, removed, onChang
                                             </p>
                                         </div>
 
-                                        <div className="flex">
+                                        <div className="flex @max-md:basis-full @max-md:justify-end">
                                             <IconButton
                                                 label={`Rename ${nameOf(section)}`}
                                                 title="Rename"
@@ -398,7 +404,7 @@ export default function SectionEditor({ kind, sections, slides, removed, onChang
                                     {open && (
                                         <div className="border-t border-divider px-3 py-3">
                                             {splitting && (
-                                                <p className="mb-2 flex items-center justify-between gap-3 rounded-lg bg-brand-soft px-3 py-2 text-xs text-brand-dark">
+                                                <p className="mb-2 flex items-center justify-between gap-3 rounded-lg bg-brand-soft px-3 py-2 text-xs text-brand-dark mobile:py-1">
                                                     Pick where the new section starts.
                                                     <button
                                                         type="button"
@@ -458,9 +464,18 @@ function SelectionBar({ selection, sections, onClear, onMoveTo, onNewSection, on
     const count = selection.ids.length;
     const slidesPicked = selection.kind === 'slides';
 
+    // It sticks below the top bar. With little room: how many and the X on the first line, the actions (without
+    // their icons) on the second.
     return (
-        <div className="sticky top-2 z-10 mt-3 flex flex-wrap mobile:top-[calc(var(--top-bar)+0.5rem)] items-center gap-2 rounded-xl bg-brand-dark px-3 py-2 text-white shadow-lg">
-            <span className="mr-auto text-xs font-semibold">
+        <div
+            className={cn(
+                'sticky top-2 z-10 mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-brand-dark px-3 py-2 text-white shadow-lg',
+                'mobile:top-[calc(var(--top-bar)+0.5rem)] @max-[66rem]:desktop:top-19',
+                '@max-xl:[&>:is(button,select):not(:last-child)]:order-1 @max-xl:[&>:is(button,select):not(:last-child)]:flex-auto',
+                '@max-xl:[&>button]:px-2 @max-xl:[&>button:not(:last-child)>svg]:hidden',
+            )}
+        >
+            <span className="mr-auto text-xs font-semibold @max-xl:basis-[calc(100%-3.5rem)]">
                 {plural(count, slidesPicked ? 'slide' : 'section')} highlighted
             </span>
             {slidesPicked ? (
@@ -472,7 +487,7 @@ function SelectionBar({ selection, sections, onClear, onMoveTo, onNewSection, on
                         id="move-selected"
                         value=""
                         onChange={(event) => event.target.value && onMoveTo(event.target.value)}
-                        className="h-8 rounded-full border border-white/30 bg-brand-dark px-3 text-xs font-semibold text-white"
+                        className="h-8 min-w-0 rounded-full border @max-xl:w-28 border-white/30 bg-brand-dark px-3 text-xs font-semibold text-white mobile:h-11 mobile:text-base"
                     >
                         <option value="">Move to…</option>
                         {sections.map((section) => (
@@ -501,7 +516,7 @@ function SelectionBar({ selection, sections, onClear, onMoveTo, onNewSection, on
                 <Trash2 aria-hidden="true" className="size-3.5" />
                 Remove
             </button>
-            <button type="button" onClick={onClear} aria-label="Clear highlight" className={cn(barButton, 'px-2')}>
+            <button type="button" onClick={onClear} aria-label="Clear highlight" className={cn(barButton, 'px-2 mobile:w-11')}>
                 <X aria-hidden="true" className="size-3.5" />
             </button>
         </div>

@@ -75,7 +75,7 @@ function CriteriaTemplateForm({ template, title, onCancel, onSaved }) {
                     onChange={(event) => setName(event.target.value)}
                     placeholder="e.g. Thesis defense focus"
                     aria-invalid={Boolean(errors.name) || undefined}
-                    className="mt-1.5 h-10 w-full rounded-xl border border-field bg-white px-3 text-sm text-ink outline-none focus:border-brand"
+                    className="mt-1.5 h-10 w-full rounded-xl border border-field bg-white px-3 text-sm text-ink outline-none focus:border-brand mobile:h-11 mobile:text-base"
                 />
             </label>
             {errors.name && <FieldError className="mt-2">{errors.name}</FieldError>}
@@ -84,8 +84,8 @@ function CriteriaTemplateForm({ template, title, onCancel, onSaved }) {
 
             {errors.form && <FieldError className="mt-4">{errors.form}</FieldError>}
 
-            <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
-                {problem && <p className="mr-auto text-xs font-semibold text-danger">{problem}</p>}
+            <div className="mt-5 flex flex-wrap items-center justify-end gap-2 max-sm:[&>button]:flex-1">
+                {problem && <p className="mr-auto text-xs font-semibold text-danger max-sm:basis-full">{problem}</p>}
                 <Button variant="neutral" size="sm" onClick={onCancel}>
                     Cancel
                 </Button>

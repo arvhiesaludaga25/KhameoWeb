@@ -53,13 +53,13 @@ export default function KeyPoints({ section, onChange }) {
                             maxLength={80}
                             onChange={(event) => update(point.id, event.target.value)}
                             aria-label={`Key point ${index + 1}`}
-                            className="h-8 flex-1 rounded-lg border border-field bg-white px-2.5 text-xs text-ink outline-none focus:border-brand"
+                            className="h-8 min-w-0 flex-1 rounded-lg border border-field bg-white px-2.5 text-xs text-ink outline-none focus:border-brand mobile:h-11 mobile:text-base"
                         />
                         <button
                             type="button"
                             aria-label={`Remove key point ${index + 1}`}
                             onClick={() => onChange(points.filter((item) => item.id !== point.id))}
-                            className="grid size-7 place-items-center rounded-md text-muted hover:bg-canvas hover:text-danger"
+                            className="grid size-7 shrink-0 place-items-center rounded-md text-muted hover:bg-canvas hover:text-danger mobile:size-11"
                         >
                             <X aria-hidden="true" className="size-3.5" />
                         </button>

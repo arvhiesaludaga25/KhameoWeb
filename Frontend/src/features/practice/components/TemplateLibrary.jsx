@@ -22,7 +22,7 @@ import CriteriaTemplateModal from './CriteriaTemplateModal';
 import PillButton from './PillButton';
 import SidePanel from './SidePanel';
 
-const iconButton = 'grid size-9 place-items-center rounded-lg hover:bg-canvas';
+const iconButton = 'grid size-9 place-items-center rounded-lg hover:bg-canvas mobile:size-11';
 
 const TABS = [
     { id: 'practice', label: 'Practice Templates' },
@@ -61,7 +61,7 @@ function Library() {
                 <div
                     role="tablist"
                     aria-label="Template type"
-                    className="flex h-11 items-center gap-1 rounded-xl border border-divider bg-white p-1"
+                    className="flex h-11 items-center gap-1 rounded-xl border border-divider bg-white p-1 mobile:h-auto"
                 >
                     {TABS.map((item) => {
                         const selected = tab === item.id;
@@ -380,7 +380,7 @@ function TemplateCard({ id, title, createdAt, expanded, onToggle, summary, detai
                 aria-controls={detailsId}
                 className="flex w-full items-start justify-between gap-3 text-left"
             >
-                <span>
+                <span className="min-w-0 wrap-break-word">
                     <span className="block text-base font-semibold text-ink">{title}</span>
                     <span className="mt-1 block text-xs text-muted">Created on {formatDate(createdAt)}</span>
                 </span>

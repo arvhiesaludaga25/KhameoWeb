@@ -33,7 +33,7 @@ export default function Transcript({ lines, showSlides = false, onPlay, title = 
         <section aria-label={title}>
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg tracking-[-0.01em] text-ink">{title}</h2>
-                <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-ink">
+                <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-ink mobile:min-h-11">
                     Highlight fillers and flags
                     <input
                         type="checkbox"
@@ -54,7 +54,7 @@ export default function Transcript({ lines, showSlides = false, onPlay, title = 
                     <li
                         key={index}
                         className={cn(
-                            'flex gap-4 rounded-lg px-3 py-3',
+                            'flex gap-4 rounded-lg px-3 py-3 @max-md:gap-2',
                             line.note?.kind === 'strength' && highlight && 'bg-brand-soft',
                         )}
                     >
@@ -62,7 +62,7 @@ export default function Transcript({ lines, showSlides = false, onPlay, title = 
                             type="button"
                             onClick={() => onPlay?.(line.at_ms)}
                             aria-label={`Play from ${stamp(line.at_ms)}`}
-                            className="w-12 shrink-0 text-left text-xs leading-6 font-semibold text-brand tabular-nums hover:underline"
+                            className="w-12 shrink-0 text-left text-xs leading-6 font-semibold text-brand tabular-nums hover:underline mobile:-my-2.5 mobile:py-2.5"
                         >
                             {stamp(line.at_ms)}
                             {showSlides && line.slide && (

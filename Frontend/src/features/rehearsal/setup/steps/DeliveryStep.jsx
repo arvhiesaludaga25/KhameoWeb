@@ -29,7 +29,11 @@ export default function DeliveryStep() {
 
     return (
         <Panel title="Delivery method" subtitle="How will you deliver your presentation?">
-            <div role="radiogroup" aria-label="Delivery method" className="mt-4 grid grid-cols-2 items-stretch gap-4">
+            <div
+                role="radiogroup"
+                aria-label="Delivery method"
+                className="mt-4 grid items-stretch gap-4 @min-[40rem]:grid-cols-2"
+            >
                 <MethodCard
                     selected={method === 'guided'}
                     onSelect={() => setDelivery({ method: 'guided' })}
@@ -37,7 +41,7 @@ export default function DeliveryStep() {
                     description="You have material to follow."
                 >
                     <p className="mt-4 text-xs text-ink">Goal</p>
-                    <div role="radiogroup" aria-label="Goal" className="mt-2 grid grid-cols-2 gap-3">
+                    <div role="radiogroup" aria-label="Goal" className="mt-2 grid gap-3 @sm:grid-cols-2">
                         {GOALS.map((item) => (
                             <button
                                 key={item.id}
@@ -78,10 +82,13 @@ export default function DeliveryStep() {
     );
 }
 
-/** Big card with a round check in the corner. Its extra content always shows; the border marks the pick. */
+/**
+ * Big card with a round check in the corner. Its extra content always shows; the border marks the pick.
+ * @container: the goals sit side by side when this card has the room.
+ */
 function MethodCard({ selected, onSelect, title, description, children }) {
     return (
-        <div className={cn('rounded-xl border p-4', selected ? 'border-brand' : 'border-line')}>
+        <div className={cn('@container rounded-xl border p-4', selected ? 'border-brand' : 'border-line')}>
             <button
                 type="button"
                 role="radio"

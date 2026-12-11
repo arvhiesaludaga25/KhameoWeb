@@ -51,7 +51,10 @@ export default function LatestSessions({ sessions, onChange }) {
             <div className="flex items-center justify-between gap-4">
                 <h2 className="text-base leading-tight text-ink">Latest sessions</h2>
                 {/* FRONTEND ONLY: the full history isn't built yet; this opens a placeholder page. */}
-                <Link to="/practice/history" className="text-sm font-semibold text-ink underline underline-offset-2">
+                <Link
+                    to="/practice/history"
+                    className="inline-flex shrink-0 items-center text-sm font-semibold text-ink underline underline-offset-2"
+                >
                     View all history
                 </Link>
             </div>

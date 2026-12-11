@@ -18,8 +18,14 @@ const PILLAR_COLORS = {
     engagement: 'bg-[#A9C7C3] text-ink',
 };
 
+// Easier to tap on phones and tablets: bigger + and − buttons, and room around the on/off switch.
+const STEPPER = 'mobile:[&_button]:size-11';
+const TOGGLE =
+    'mobile:[&_[role=switch]]:min-h-6 mobile:[&_[role=switch]]:after:absolute mobile:[&_[role=switch]]:after:-inset-2.5';
+
 /**
  * The total badge, the weight bar and one row per pillar. Every change calls onChange with the new pillars.
+ * It follows its own width (@container), so it fits the Criteria step and the pop-up alike.
  *
  * <PillarsEditor pillars={pillars} onChange={setPillars} />
  */
@@ -38,7 +44,7 @@ export default function PillarsEditor({ pillars, onChange }) {
     }
 
     return (
-        <>
+        <div className="@container">
             <span
                 className={cn(
                     'mt-4 inline-block rounded-full px-3 py-1 text-xs font-semibold',
@@ -62,11 +68,14 @@ export default function PillarsEditor({ pillars, onChange }) {
                     />
                 ))}
             </div>
-        </>
+        </div>
     );
 }
 
-/** The coloured bar of pillar weights. `compact` shows letters (C 30) instead of names. */
+/**
+ * The coloured bar of pillar weights. `compact` shows letters (C 30) instead of names.
+ * Names need 576px of room (@xl); with less, the first letter shows.
+ */
 export function WeightBar({ pillars, compact = false, className }) {
     return (
         <div className={cn('flex overflow-hidden rounded-lg font-semibold', className)}>
@@ -78,7 +87,14 @@ export function WeightBar({ pillars, compact = false, className }) {
                     className={cn('grid min-w-0 place-items-center truncate px-1', PILLAR_COLORS[pillar.id])}
                 >
                     {pillar.weight > 0 &&
-                        (compact ? `${pillar.short} ${pillar.weight}` : `${pillar.name} ${pillar.weight}%`)}
+                        (compact ? (
+                            `${pillar.short} ${pillar.weight}`
+                        ) : (
+                            <>
+                                <span className="@max-xl:hidden">{`${pillar.name} ${pillar.weight}%`}</span>
+                                <span className="@xl:hidden">{`${pillar.short} ${pillar.weight}%`}</span>
+                            </>
+                        ))}
                 </span>
             ))}
         </div>
@@ -96,8 +112,10 @@ function PillarRow({ pillar, open, onToggleOpen, onWeightChange, onFactorChange 
                 <h3 className="text-base text-ink">{pillar.name}</h3>
                 <Pill>{onCount} factors</Pill>
                 {factorSum !== 100 && <Pill tone="danger">Factors {factorSum}%</Pill>}
-                <div className="ml-auto flex items-center gap-3">
-                    <Stepper value={pillar.weight} onChange={onWeightChange} label={`${pillar.name} weight`} />
+                <div className="ml-auto flex flex-wrap items-center justify-end gap-3 @max-md:w-full @max-md:justify-between">
+                    <div className={STEPPER}>
+                        <Stepper value={pillar.weight} onChange={onWeightChange} label={`${pillar.name} weight`} />
+                    </div>
                     <button
                         type="button"
                         aria-expanded={open}
@@ -123,7 +141,10 @@ function PillarRow({ pillar, open, onToggleOpen, onWeightChange, onFactorChange 
 
                     <ul className="mt-2 divide-y divide-divider rounded-xl border border-divider">
                         {pillar.factors.map((factor) => (
-                            <li key={factor.id} className="flex items-center gap-4 px-3 py-2.5">
+                            <li
+                                key={factor.id}
+                                className={cn('flex items-center gap-x-4 gap-y-2 px-3 py-2.5 @max-md:flex-wrap', TOGGLE)}
+                            >
                                 <Toggle
                                     checked={factor.on}
                                     onChange={(on) => onFactorChange(factor.id, { on })}
@@ -135,16 +156,19 @@ function PillarRow({ pillar, open, onToggleOpen, onWeightChange, onFactorChange 
                                     </p>
                                     <p className="text-xs text-muted">{factor.description}</p>
                                 </div>
-                                {factor.on ? (
-                                    <Stepper
-                                        value={factor.weight}
-                                        onChange={(weight) => onFactorChange(factor.id, { weight })}
-                                        label={factor.name}
-                                        min={5}
-                                    />
-                                ) : (
-                                    <span className="text-xs text-muted">Not scored</span>
-                                )}
+                                {/* On phones: a line of its own, under the factor's name. */}
+                                <div className={cn('shrink-0 @max-md:basis-full @max-md:pl-15', STEPPER)}>
+                                    {factor.on ? (
+                                        <Stepper
+                                            value={factor.weight}
+                                            onChange={(weight) => onFactorChange(factor.id, { weight })}
+                                            label={factor.name}
+                                            min={5}
+                                        />
+                                    ) : (
+                                        <span className="block text-xs text-muted">Not scored</span>
+                                    )}
+                                </div>
                             </li>
                         ))}
                     </ul>

@@ -28,12 +28,12 @@ export default function RemovedList({
 
     return (
         <div className="mt-4">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
                 <p className="text-xs text-muted">Removed items are left out of this session until you restore them.</p>
                 <button
                     type="button"
                     onClick={onRestoreAll}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-brand hover:underline"
                 >
                     <RotateCcw aria-hidden="true" className="size-3.5" />
                     Restore all
@@ -50,7 +50,7 @@ export default function RemovedList({
                                 className="flex items-center gap-3 rounded-xl border border-divider bg-white px-4 py-3"
                             >
                                 <div className="min-w-0 flex-1">
-                                    <p className="truncate text-sm font-semibold text-ink">
+                                    <p className="truncate text-sm font-semibold text-ink @max-[66rem]:wrap-break-word @max-[66rem]:whitespace-normal">
                                         {entry.section.title.trim() || 'Untitled section'}
                                     </p>
                                     <p className="text-xs text-muted">

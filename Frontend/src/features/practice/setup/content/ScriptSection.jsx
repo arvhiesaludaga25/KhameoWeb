@@ -67,7 +67,7 @@ export default function ScriptSection({ section, onChange, splitting, onSplitAt 
                     placeholder="Type or paste what you'll say in this section. Leave a blank line between paragraphs."
                     className={
                         'mt-1.5 field-sizing-content min-h-32 w-full resize-y rounded-lg border bg-white px-3 py-2 ' +
-                        'text-xs leading-relaxed text-ink outline-none focus:border-brand ' +
+                        'text-xs leading-relaxed text-ink outline-none focus:border-brand mobile:text-base mobile:leading-relaxed ' +
                         (words === 0 ? 'border-danger' : 'border-field')
                     }
                 />

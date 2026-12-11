@@ -28,8 +28,10 @@ export default function PracticeSaved() {
     }
     if (recording?.status === 'evaluated') return <Navigate to={`/practice/${sessionId}/report`} replace />;
 
+    // The layout follows the room the page has (@container), not the window: the sidebar can be full or minimized.
+    // mobile:…min-h-11: on phones and tablets every button and link is at least 44px tall.
     return (
-        <section>
+        <section className="@container mobile:[&_:is(a,button)]:min-h-11">
             <LoadState loading={loading} error={error} onRetry={reload}>
                 {recording && <Saved recording={recording} />}
             </LoadState>
@@ -85,7 +87,7 @@ function Saved({ recording }) {
                 </Alert>
             )}
 
-            <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.6fr)]">
+            <div className="mt-5 grid grid-cols-1 items-start gap-4 @min-[40rem]:grid-cols-[minmax(0,1fr)_minmax(280px,0.6fr)]">
                 <section className="rounded-card border border-divider bg-white p-5">
                     <h2 className="text-lg tracking-[-0.01em] text-ink">Preview the first 30 seconds</h2>
                     <p className="mt-2 text-[13px] text-muted">

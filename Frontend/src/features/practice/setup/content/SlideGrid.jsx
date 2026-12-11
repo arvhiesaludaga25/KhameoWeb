@@ -43,7 +43,7 @@ export default function SlideGrid({
             onDragOver={(event) => draggingSlides && event.preventDefault()}
             onDrop={(event) => dropAt(event, ids.length)}
             className={cn(
-                'grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-2 rounded-xl p-1',
+                'grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-2 rounded-xl p-1 @max-md:grid-cols-2 @max-md:p-0',
                 draggingSlides && 'bg-brand-soft/40 outline-1 outline-brand/30 outline-dashed',
             )}
         >
@@ -116,7 +116,7 @@ export default function SlideGrid({
                                     onToggle(slideId);
                                 }}
                                 className={cn(
-                                    'grid size-5 place-items-center rounded-full border',
+                                    'relative grid size-5 place-items-center rounded-full border mobile:after:absolute mobile:after:-inset-3',
                                     isSelected ? 'border-accent bg-accent text-ink' : 'border-brand/30 bg-white/80',
                                 )}
                             >

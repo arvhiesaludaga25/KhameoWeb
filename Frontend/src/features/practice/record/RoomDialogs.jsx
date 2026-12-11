@@ -176,9 +176,9 @@ export function NoPausesLeft({ shown }) {
     return (
         <div
             role="alert"
-            className="fixed bottom-28 left-1/2 z-40 flex -translate-x-1/2 items-center gap-4 rounded-card border-2 border-danger-line bg-white px-5 py-4 shadow-lg max-sm:w-[calc(100%-32px)]"
+            className="fixed bottom-28 left-1/2 z-40 flex -translate-x-1/2 items-center gap-4 rounded-card border-2 border-danger-line bg-white px-5 py-4 shadow-lg max-xl:bottom-56 max-sm:w-[calc(100%-32px)]"
         >
-            <span className="grid size-10 place-items-center rounded-full bg-danger-line text-white">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-danger-line text-white">
                 <CircleAlert aria-hidden="true" className="size-6" />
             </span>
             <p className="text-[15px] font-semibold text-ink">You have used all {MAX_PAUSES} allowed pauses.</p>

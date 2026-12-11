@@ -135,6 +135,7 @@ export default function CriteriaStep() {
             <Panel
                 title="Evaluation criteria"
                 subtitle="AI scores your practice on these four pillars. Adjust their weights and the factors under each."
+                headerClassName="@max-md:flex-col"
                 action={
                     <Button
                         variant="neutral"
@@ -218,7 +219,7 @@ function OptionCard({ title, detail, pillars, selected, onSelect, onDelete }) {
                 role="radio"
                 aria-checked={selected}
                 onClick={onSelect}
-                className="block w-full pr-6 text-left"
+                className="block w-full pr-6 text-left mobile:pr-8"
             >
                 <span className="flex items-center gap-2 text-sm font-semibold text-ink">
                     {selected && <Check aria-hidden="true" className="size-4 text-brand" />}
@@ -232,7 +233,7 @@ function OptionCard({ title, detail, pillars, selected, onSelect, onDelete }) {
                     type="button"
                     aria-label={`Delete ${title}`}
                     onClick={onDelete}
-                    className="absolute top-2.5 right-2.5 grid size-7 place-items-center rounded-lg text-muted hover:bg-white hover:text-danger"
+                    className="absolute top-2.5 right-2.5 grid size-7 place-items-center rounded-lg text-muted hover:bg-white hover:text-danger mobile:top-1 mobile:right-1 mobile:size-11"
                 >
                     <X aria-hidden="true" className="size-4" />
                 </button>
@@ -272,11 +273,11 @@ function SaveTemplateForm({ pillars, onCancel, onSaved }) {
                     maxLength={40}
                     onChange={(event) => setName(event.target.value)}
                     placeholder="e.g. Thesis defense focus"
-                    className="mt-1.5 h-10 w-full rounded-xl border border-field bg-white px-3 text-sm text-ink outline-none focus:border-brand"
+                    className="mt-1.5 h-10 w-full rounded-xl border border-field bg-white px-3 text-sm text-ink outline-none focus:border-brand mobile:h-11 mobile:text-base"
                 />
             </label>
             {error && <FieldError className="mt-2">{error}</FieldError>}
-            <div className="mt-5 flex justify-end gap-2">
+            <div className="mt-5 flex justify-end gap-2 max-sm:*:flex-1">
                 <Button variant="neutral" size="sm" onClick={onCancel}>
                     Cancel
                 </Button>
