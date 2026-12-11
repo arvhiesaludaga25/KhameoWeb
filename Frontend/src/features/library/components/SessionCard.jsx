@@ -9,16 +9,19 @@ import SessionMenu from './SessionMenu';
 import { IconLink, RetryButton } from './SessionActions';
 import SourceIcon from './SourceIcon';
 
+/** Long names end in "…" beside the right column (a big window), and wrap everywhere else. */
 export default function SessionCard({ session, onArchive }) {
     const score = scoreOf(session);
     const change = changeOf(session);
 
     return (
-        <article className="flex w-full flex-col rounded-card border border-divider bg-white p-4">
-            <header className="flex items-start gap-2.5">
+        <article className="flex w-full min-w-0 flex-col rounded-card border border-divider bg-white p-4">
+            <header className="flex items-start gap-2.5 mobile:*:last:-my-2 mobile:*:last:-mr-2">
                 <SourceIcon kind={session.kind} logoUrl={session.group?.logo_url} />
                 <div className="min-w-0 flex-1">
-                    <p className={`truncate text-[11px] font-semibold ${kindOf(session).text}`}>
+                    <p
+                        className={`text-[11px] font-semibold wrap-break-word @min-[66rem]:truncate ${kindOf(session).text}`}
+                    >
                         {sourceLabel(session)}
                     </p>
                     <p className="text-[11px] text-muted">
@@ -28,8 +31,8 @@ export default function SessionCard({ session, onArchive }) {
                 <SessionMenu session={session} onArchive={onArchive} />
             </header>
 
-            <h3 className="mt-3 truncate text-sm font-semibold text-ink">{session.title}</h3>
-            <p className="mt-1 truncate text-xs text-muted">{session.detail}</p>
+            <h3 className="mt-3 text-sm font-semibold wrap-break-word text-ink @min-[66rem]:truncate">{session.title}</h3>
+            <p className="mt-1 text-xs wrap-break-word text-muted @min-[66rem]:truncate">{session.detail}</p>
 
             <div className="mt-3 flex items-center gap-3">
                 <span className={`font-display text-[32px] leading-none ${scoreColor(score)}`}>

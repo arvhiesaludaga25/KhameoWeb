@@ -1,6 +1,8 @@
 // FRONTEND ONLY: no backend yet (data comes from library.api.js, which answers from sample data for now).
 // Library (/library): every session where you were the speaker, as Cards, List, Week or Month.
 // The view, filters and page are kept in the address by useLibraryParams.
+// The layout follows the room the page has (@container), not the window: the sidebar can be full or minimized.
+// From 1056px (@min-[66rem], a 1440px window) Score trend and By source sit on the right; below that they go last.
 
 import { useCallback, useState } from 'react';
 import { Archive, ChevronRight, Info, Plus } from 'lucide-react';
@@ -51,35 +53,39 @@ export default function LibraryPage() {
 
     const rangeProps = { anchor, filters, version, onMove: move, onToday: () => setAnchor(new Date()) };
 
+    // mobile:…min-h-11: on phones and tablets every button and link is at least 44px tall.
     return (
-        <section className="mx-auto max-w-[1240px]">
+        <section className="@container mx-auto max-w-[1240px] mobile:[&_:is(a,button)]:min-h-11">
             <title>Library · Khameo</title>
 
-            <header className="flex items-start justify-between gap-4">
+            <header className="flex flex-col gap-4 @4xl:flex-row @4xl:items-start @4xl:justify-between">
                 <div>
-                    <h1 className="text-[32px] leading-tight text-ink">Library</h1>
+                    <h1 className="text-[28px] leading-tight text-ink @md:text-[32px]">Library</h1>
                     <p className="mt-1 text-sm text-muted">
                         Every session where you were the speaker: solo practice, live rehearsals, and your group
                         submissions.
                     </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex shrink-0 flex-wrap items-center gap-2 @4xl:flex-nowrap">
                     <ViewSwitch value={view} onChange={(next) => update({ view: next })} />
                     <ArchiveLink count={library.data?.archived_count ?? 0} />
-                    <Button to="/practice" size="sm">
+                    <Button to="/practice" size="sm" className="@max-xl:flex-1">
                         <Plus aria-hidden="true" className="size-4" />
                         Start practice
                     </Button>
                 </div>
             </header>
 
-            <p className="mt-5 flex items-center gap-2 rounded-xl bg-brand-soft px-4 py-2.5 text-xs text-brand-dark">
+            <p className="mt-5 flex items-center gap-x-2 rounded-xl bg-brand-soft px-4 py-2.5 text-xs text-brand-dark @max-md:flex-wrap">
                 <Info aria-hidden="true" className="size-4 shrink-0" />
-                <span className="flex-1">
+                <span className="flex-1 @max-md:basis-[calc(100%-1.5rem)]">
                     Only sessions you spoke in are kept here. Reviews you give as a coach, host or co-host are in Groups
                     → Review queue.
                 </span>
-                <Link to="/groups" className="flex items-center gap-0.5 font-semibold hover:underline">
+                <Link
+                    to="/groups"
+                    className="flex shrink-0 items-center gap-0.5 font-semibold hover:underline @max-md:-mb-2.5 @max-md:ml-6"
+                >
                     Open Groups
                     <ChevronRight aria-hidden="true" className="size-3.5" />
                 </Link>
@@ -106,7 +112,7 @@ export default function LibraryPage() {
                         <LibraryStats stats={library.data.stats} />
                     </div>
 
-                    <div className="mt-5 grid grid-cols-[1fr_300px] items-start gap-4">
+                    <div className="mt-5 grid grid-cols-1 items-start gap-4 @min-[66rem]:grid-cols-[1fr_300px]">
                         <div className="min-w-0 space-y-3">
                             <LibraryFilters
                                 sources={library.data.sources}
@@ -131,7 +137,7 @@ export default function LibraryPage() {
                             {view === 'month' && <MonthView {...rangeProps} sources={library.data.sources} />}
                         </div>
 
-                        <aside className="space-y-4">
+                        <aside className="grid min-w-0 grid-cols-1 gap-4 @xl:grid-cols-2 @min-[66rem]:grid-cols-1">
                             <ScoreTrend trend={library.data.trend} />
                             <SourceBreakdown sources={library.data.sources} />
                         </aside>
@@ -149,7 +155,7 @@ function ArchiveLink({ count }) {
             to="/library/archived"
             aria-label={`Archived sessions (${count})`}
             title="Archived sessions"
-            className="relative grid size-9 place-items-center rounded-xl border border-divider bg-white text-ink hover:bg-canvas"
+            className="relative grid size-9 shrink-0 place-items-center rounded-xl border border-divider bg-white text-ink hover:bg-canvas mobile:size-11"
         >
             <Archive aria-hidden="true" className="size-4" />
             {count > 0 && (

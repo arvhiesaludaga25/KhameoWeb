@@ -51,8 +51,13 @@ export default function ActivitiesSection({ upcoming }) {
     return (
         <Panel
             title="My activities and events"
+            headerClassName="@max-md:flex-col @max-md:items-stretch @max-md:gap-3"
             action={
-                <div role="tablist" aria-label="Calendar view" className="flex gap-1 rounded-full bg-divider/70 p-1">
+                <div
+                    role="tablist"
+                    aria-label="Calendar view"
+                    className="flex shrink-0 gap-1 rounded-full bg-divider/70 p-1 @max-md:*:flex-1"
+                >
                     {VIEWS.map((item) => (
                         <button
                             key={item.id}
@@ -113,16 +118,16 @@ function RangeView({ view, anchor, onMove, onToday, children }) {
 
     return (
         <>
-            <div className="mt-2 flex items-center justify-between">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3">
                 <p className="text-sm font-semibold text-ink">{label}</p>
-                <div className="flex items-center gap-1 text-xs">
+                <div className="ml-auto flex items-center gap-1 text-xs">
                     <NavButton label={`Previous ${view}`} onClick={() => onMove(-1)}>
                         <ChevronLeft aria-hidden="true" className="size-4" />
                     </NavButton>
                     <button
                         type="button"
                         onClick={onToday}
-                        className="rounded-md px-2 py-1 font-semibold text-ink hover:bg-canvas"
+                        className="rounded-md px-2 py-1 font-semibold text-ink hover:bg-canvas mobile:px-3"
                     >
                         Today
                     </button>
@@ -145,7 +150,12 @@ function RangeView({ view, anchor, onMove, onToday, children }) {
 
 function NavButton({ label, onClick, children }) {
     return (
-        <button type="button" aria-label={label} onClick={onClick} className="rounded-md p-1 text-ink hover:bg-canvas">
+        <button
+            type="button"
+            aria-label={label}
+            onClick={onClick}
+            className="rounded-md p-1 text-ink hover:bg-canvas mobile:grid mobile:w-11 mobile:place-items-center"
+        >
             {children}
         </button>
     );

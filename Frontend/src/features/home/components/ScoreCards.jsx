@@ -85,7 +85,10 @@ export function PillarBars({ pillars }) {
 
 function AnalyticsLink({ label }) {
     return (
-        <Link to="/analytics" className="text-xs font-semibold text-brand hover:underline">
+        <Link
+            to="/analytics"
+            className="text-xs font-semibold text-brand hover:underline mobile:-my-3.5 mobile:py-3.5"
+        >
             {label}
         </Link>
     );

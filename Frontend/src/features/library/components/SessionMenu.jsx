@@ -9,10 +9,13 @@ import { compareUrl, transcriptUrl } from '../sessions';
 export default function SessionMenu({ session, onArchive }) {
     const [open, setOpen] = useState(false);
     const menuRef = useRef(null);
+    const listRef = useRef(null);
 
     // Close on a click outside the menu or on Escape.
     useEffect(() => {
         if (!open) return undefined;
+        // Opened near the end of the screen: bring all of it into view, above the bottom bar on phones.
+        listRef.current.scrollIntoView({ block: 'nearest' });
         function onPointerDown(event) {
             if (!menuRef.current.contains(event.target)) setOpen(false);
         }
@@ -27,7 +30,8 @@ export default function SessionMenu({ session, onArchive }) {
         };
     }, [open]);
 
-    const itemClass = 'block w-full rounded-lg px-3 py-2 text-left text-xs text-ink hover:bg-canvas';
+    const itemClass =
+        'block w-full rounded-lg px-3 py-2 text-left text-xs text-ink hover:bg-canvas mobile:py-3 mobile:text-sm';
 
     return (
         <div ref={menuRef} className="relative">
@@ -37,12 +41,13 @@ export default function SessionMenu({ session, onArchive }) {
                 aria-haspopup="menu"
                 aria-expanded={open}
                 onClick={() => setOpen((value) => !value)}
-                className="grid size-7 place-items-center rounded-lg text-muted hover:bg-canvas hover:text-ink"
+                className="grid size-7 place-items-center rounded-lg text-muted hover:bg-canvas hover:text-ink mobile:size-11"
             >
                 <Ellipsis aria-hidden="true" className="size-4" />
             </button>
             {open && (
                 <div
+                    ref={listRef}
                     role="menu"
                     className="absolute top-full right-0 z-20 mt-1 w-44 rounded-xl border border-divider bg-white p-1 shadow-lg"
                 >

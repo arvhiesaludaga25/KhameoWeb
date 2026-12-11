@@ -20,14 +20,16 @@ const MEDALS = {
 
 const ALL = 'all';
 
+/** Its layout follows the room the page has (@container), not the window: the sidebar can be full or minimized. */
 export default function ProfilePage() {
     const { user } = useAuth();
     const { data, loading, error, reload } = useLoad(getMyBadges);
 
+    // mobile:…min-h-11: on phones and tablets every button and link is at least 44px tall.
     return (
-        <section>
+        <section className="@container mobile:[&_:is(a,button)]:min-h-11">
             <title>Your profile · Khameo</title>
-            <h1 className="text-[32px] leading-tight text-ink">Your profile</h1>
+            <h1 className="text-[28px] leading-tight text-ink @md:text-[32px]">Your profile</h1>
             <p className="mt-1 text-xs text-muted">Only you can see this page.</p>
 
             <div className="mt-6 space-y-4">
@@ -40,26 +42,31 @@ export default function ProfilePage() {
     );
 }
 
-/** Photo, names, bio and when you joined, with a way to edit them in Settings. */
+/**
+ * Photo, names, bio and when you joined, with a way to edit them in Settings.
+ * On phones and in small windows the photo and the button share a line, with everything else under them.
+ */
 function ProfileCard({ user }) {
     const name = user.display_name || user.name;
 
     return (
         <Panel className="p-6">
-            <div className="flex flex-wrap items-start gap-5">
+            <div className="flex flex-wrap items-start gap-5 @max-xl:items-center @max-xl:justify-between">
                 <Avatar name={name} src={user.avatar_url} />
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 @max-xl:order-last @max-xl:basis-full">
                     <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="truncate font-display text-2xl leading-tight text-ink">{name}</h2>
+                        <h2 className="min-w-0 font-display text-2xl leading-tight wrap-break-word text-ink @4xl:truncate">{name}</h2>
                         {user.host_status === 'verified' && (
                             <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand">
                                 Verified Host
                             </span>
                         )}
                     </div>
-                    {user.username && <p className="mt-0.5 text-sm text-muted">@{user.username}</p>}
+                    {user.username && <p className="mt-0.5 text-sm wrap-break-word text-muted">@{user.username}</p>}
                     {user.bio ? (
-                        <p className="mt-3 max-w-[640px] text-sm leading-relaxed whitespace-pre-line text-ink">{user.bio}</p>
+                        <p className="mt-3 max-w-[640px] text-sm leading-relaxed wrap-break-word whitespace-pre-line text-ink">
+                            {user.bio}
+                        </p>
                     ) : (
                         <p className="mt-3 text-sm text-muted">No bio yet. Add one in Settings so people know you.</p>
                     )}
@@ -92,9 +99,12 @@ function Medals({ totals, badges }) {
 
     return (
         <>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 gap-3 @min-[40rem]:grid-cols-3 @min-[40rem]:gap-4">
                 {Object.entries(MEDALS).map(([medal, style]) => (
-                    <div key={medal} className="flex items-center gap-4 rounded-card border border-divider bg-white p-5">
+                    <div
+                        key={medal}
+                        className="flex items-center gap-4 rounded-card border border-divider bg-white p-4 @min-[40rem]:p-5"
+                    >
                         <MedalDisc medal={medal} />
                         <div>
                             <p className="font-display text-[28px] leading-none text-ink tabular-nums">{totals[medal]}</p>
@@ -109,9 +119,14 @@ function Medals({ totals, badges }) {
             <Panel
                 title="Badges"
                 subtitle="Earned by finishing in the top 3 of a Unit leaderboard in your private groups."
+                headerClassName="@max-3xl:flex-col @max-3xl:gap-3"
                 action={
                     groups.length > 1 && (
-                        <div role="group" aria-label="Show badges from" className="flex flex-wrap justify-end gap-1.5">
+                        <div
+                            role="group"
+                            aria-label="Show badges from"
+                            className="flex max-w-full flex-wrap gap-1.5 @3xl:justify-end"
+                        >
                             <FilterChip active={groupId === ALL} onClick={() => setGroupId(ALL)}>
                                 All groups
                             </FilterChip>
@@ -161,10 +176,16 @@ function BadgeCard({ badge }) {
                 <p className={cn('text-[11px] font-bold tracking-wide uppercase', style.text)}>
                     {style.label} · {ordinal(badge.rank)} place
                 </p>
-                <p className="mt-0.5 truncate text-sm font-semibold text-ink" title={badge.board.label}>
+                <p
+                    className="mt-0.5 text-sm font-semibold wrap-break-word text-ink @4xl:truncate"
+                    title={badge.board.label}
+                >
                     {badge.board.kind === 'unit_total' ? 'Unit total' : badge.board.label}
                 </p>
-                <p className="truncate text-xs text-muted" title={`${badge.group.name} · ${badge.unit}`}>
+                <p
+                    className="text-xs wrap-break-word text-muted @4xl:truncate"
+                    title={`${badge.group.name} · ${badge.unit}`}
+                >
                     {badge.group.name} · {badge.unit}
                 </p>
                 <p className="mt-2 text-[11px] text-muted">
@@ -200,7 +221,7 @@ function FilterChip({ active, onClick, children }) {
             aria-pressed={active}
             onClick={onClick}
             className={cn(
-                'h-7 max-w-[200px] truncate rounded-full px-2.5 text-xs font-semibold transition-colors',
+                'h-7 max-w-full truncate rounded-full px-2.5 text-xs font-semibold transition-colors @3xl:max-w-[200px] mobile:px-4',
                 active ? 'bg-brand text-white' : 'bg-canvas text-ink hover:bg-divider',
             )}
         >

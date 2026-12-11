@@ -10,16 +10,16 @@ export default function Pagination({ page, perPage, total, onPage, onPerPage }) 
     const to = Math.min(page * perPage, total);
 
     return (
-        <div className="mt-3 flex items-center justify-between text-xs">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs">
             <p className="text-muted">
                 Showing {from}–{to} of {total} sessions
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
                 <select
                     aria-label="Sessions per page"
                     value={perPage}
                     onChange={(event) => onPerPage(Number(event.target.value))}
-                    className="h-9 rounded-xl border border-divider bg-white px-3 font-semibold text-ink"
+                    className="h-9 rounded-xl border border-divider bg-white px-3 font-semibold text-ink mobile:h-11 mobile:text-base"
                 >
                     {PAGE_SIZES.map((size) => (
                         <option key={size} value={size}>
@@ -57,7 +57,7 @@ function PageButton({ label, current = false, disabled = false, onClick, childre
             disabled={disabled}
             onClick={onClick}
             className={cn(
-                'grid size-9 place-items-center rounded-xl border font-semibold disabled:opacity-40',
+                'grid size-9 place-items-center rounded-xl border font-semibold disabled:opacity-40 mobile:size-11',
                 current
                     ? 'border-brand-dark bg-brand-dark text-white'
                     : 'border-divider bg-white text-ink hover:bg-canvas',

@@ -14,7 +14,10 @@ export default function GroupShortcuts({ groups }) {
         <Panel
             title="Groups easy access"
             action={
-                <Link to="/groups" className="text-xs font-semibold text-brand hover:underline">
+                <Link
+                    to="/groups"
+                    className="shrink-0 text-xs font-semibold text-brand hover:underline mobile:-my-3.5 mobile:py-3.5"
+                >
                     View all groups
                 </Link>
             }
@@ -23,7 +26,7 @@ export default function GroupShortcuts({ groups }) {
                 <div className="mt-3 rounded-card border border-dashed border-divider px-4 py-8 text-center">
                     <p className="text-sm font-semibold text-ink">You’re not in any groups yet</p>
                     <p className="mt-1 text-xs text-muted">Join one with an invite code from your Host, or browse groups.</p>
-                    <div className="mt-4 flex justify-center gap-2">
+                    <div className="mt-4 flex flex-wrap justify-center gap-2">
                         <Button to="/groups/join" size="sm">
                             Join a group
                         </Button>
@@ -33,20 +36,20 @@ export default function GroupShortcuts({ groups }) {
                     </div>
                 </div>
             ) : (
-                <ul className="mt-3 grid grid-cols-2 gap-3">
+                <ul className="mt-3 grid grid-cols-1 gap-3 @md:grid-cols-2">
                     {groups.map((group, index) => (
                         <li key={group.id} className="overflow-hidden rounded-card border border-divider">
                             <div aria-hidden="true" className={`h-16 ${COVERS[index % COVERS.length]}`} />
                             <div className="p-4">
-                                <h3 className="text-sm font-semibold text-ink">{group.name}</h3>
-                                <div className="mt-2 flex gap-1.5">
+                                <h3 className="text-sm font-semibold wrap-break-word text-ink">{group.name}</h3>
+                                <div className="mt-2 flex flex-wrap gap-1.5">
                                     <Pill>{group.privacy}</Pill>
                                     <Pill>{group.role}</Pill>
                                 </div>
                                 <p className="mt-2 text-xs text-muted">
                                     {group.member_count} {group.member_count === 1 ? 'member' : 'members'}
                                 </p>
-                                <Button to={`/groups/${group.id}`} size="sm" className="mt-4">
+                                <Button to={`/groups/${group.id}`} size="sm" className="mt-4 @max-md:w-full">
                                     Open dashboard
                                 </Button>
                             </div>

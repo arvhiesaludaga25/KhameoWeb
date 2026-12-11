@@ -5,12 +5,13 @@ import { cn } from '../../../lib/utils';
 /**
  * White box used by every dashboard page, with an optional title,
  * subtitle and something on the right of the title (like a button).
+ * `headerClassName` adds to the title row, e.g. to stack it on phones.
  */
-export default function Panel({ title, subtitle, action, className, children }) {
+export default function Panel({ title, subtitle, action, className, headerClassName, children }) {
     return (
         <section className={cn('rounded-card border border-divider bg-white p-5', className)}>
             {(title || action) && (
-                <div className="flex items-start justify-between gap-4">
+                <div className={cn('flex items-start justify-between gap-4', headerClassName)}>
                     <div>
                         {title && <h2 className="text-base leading-tight text-ink">{title}</h2>}
                         {subtitle && <p className="mt-1 text-xs text-muted">{subtitle}</p>}

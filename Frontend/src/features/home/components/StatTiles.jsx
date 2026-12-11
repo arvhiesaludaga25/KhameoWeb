@@ -2,7 +2,10 @@
 
 import { formatChange } from '../dates';
 
-/** `stats` comes from getHome(). A new account has 0s and no average yet. */
+/**
+ * `stats` comes from getHome(). A new account has 0s and no average yet.
+ * Four in a row, two by two in a small window, and on phones one under another with the number on the right.
+ */
 export default function StatTiles({ stats }) {
     const hasScore = stats.average_score !== null;
 
@@ -38,11 +41,16 @@ export default function StatTiles({ stats }) {
     ];
 
     return (
-        <dl className="grid grid-cols-4 gap-3">
+        <dl className="grid grid-cols-1 gap-3 @md:grid-cols-2 @xl:grid-cols-4">
             {tiles.map((tile) => (
-                <div key={tile.label} className={`rounded-card p-4 ${tile.className}`}>
+                <div
+                    key={tile.label}
+                    className={`rounded-card p-4 @max-md:grid @max-md:grid-cols-[1fr_auto] @max-md:items-center @max-md:gap-x-4 ${tile.className}`}
+                >
                     <dt className="text-xs text-muted">{tile.label}</dt>
-                    <dd className="mt-1 font-display text-[28px] leading-tight text-ink">{tile.value}</dd>
+                    <dd className="mt-1 font-display text-[28px] leading-tight text-ink @max-md:col-start-2 @max-md:row-span-2 @max-md:row-start-1 @max-md:mt-0">
+                        {tile.value}
+                    </dd>
                     <dd className="mt-1 text-xs text-muted">{tile.note}</dd>
                 </div>
             ))}

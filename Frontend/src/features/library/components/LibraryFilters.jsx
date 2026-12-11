@@ -12,11 +12,12 @@ const SEARCH_DELAY_MS = 300;
 /**
  * `sources` and `total` come from getLibrary(); `filters` and `onChange` from useLibraryParams.
  * `showSort` is off on the Week and Month views, which are always in date order.
+ * All on one line from 1056px of room. With less, the chips get lines of their own; on phones so does each field.
  */
 export default function LibraryFilters({ sources, total, filters, onChange, showSort }) {
     return (
-        <div className="flex items-center gap-2">
-            <div className="flex shrink-0 gap-2">
+        <div className="flex items-center gap-2 @max-[66rem]:flex-wrap">
+            <div className="flex shrink-0 gap-2 @max-[66rem]:w-full @max-[66rem]:flex-wrap">
                 <Chip selected={filters.source === 'all'} onClick={() => onChange({ source: 'all' })}>
                     All <Count selected={filters.source === 'all'}>{total}</Count>
                 </Chip>
@@ -25,7 +26,7 @@ export default function LibraryFilters({ sources, total, filters, onChange, show
                     return (
                         <Chip key={source.id} selected={selected} onClick={() => onChange({ source: source.id })}>
                             <SourceIcon kind={source.kind} logoUrl={source.logo_url} className="size-5 rounded-md" />
-                            {shortLabel(source)}
+                            <span className="@max-[66rem]:truncate">{shortLabel(source)}</span>
                             <Count selected={selected}>{source.count}</Count>
                         </Chip>
                     );
@@ -39,7 +40,7 @@ export default function LibraryFilters({ sources, total, filters, onChange, show
                     aria-label="Sort sessions"
                     value={filters.sort}
                     onChange={(event) => onChange({ sort: event.target.value })}
-                    className="h-9 shrink-0 rounded-xl border border-divider bg-white px-3 text-xs font-semibold text-ink"
+                    className="h-9 shrink-0 rounded-xl border border-divider bg-white px-3 text-xs font-semibold text-ink @max-md:w-full mobile:h-11 mobile:text-base"
                 >
                     {SORTS.map((sort) => (
                         <option key={sort.id} value={sort.id}>
@@ -64,7 +65,7 @@ function Chip({ selected, onClick, children }) {
             aria-pressed={selected}
             onClick={onClick}
             className={cn(
-                'flex h-9 items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold whitespace-nowrap',
+                'flex h-9 items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold whitespace-nowrap @max-[66rem]:max-w-full',
                 selected ? 'border-ink bg-ink text-white' : 'border-divider bg-white text-ink hover:bg-canvas',
             )}
         >
@@ -94,8 +95,9 @@ function SearchBox({ value, onSearch }) {
         return () => clearTimeout(timer);
     }, [text, value, onSearch]);
 
+    // mobile:text-base (here and on the sort menu): an iPhone zooms the page in on a field with smaller text.
     return (
-        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-xl border border-divider bg-white px-3">
+        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-xl border border-divider bg-white px-3 @max-md:basis-full mobile:h-11">
             <Search aria-hidden="true" className="size-4 shrink-0 text-muted" />
             <input
                 type="search"
@@ -103,7 +105,7 @@ function SearchBox({ value, onSearch }) {
                 onChange={(event) => setText(event.target.value)}
                 placeholder="Search titles or words you said"
                 aria-label="Search sessions"
-                className="min-w-0 flex-1 bg-transparent text-xs text-ink outline-none placeholder:text-muted"
+                className="min-w-0 flex-1 bg-transparent text-xs text-ink outline-none placeholder:text-muted mobile:text-base"
             />
         </label>
     );

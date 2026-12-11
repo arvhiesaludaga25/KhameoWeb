@@ -14,7 +14,11 @@ import UpcomingCalendar from '../components/UpcomingCalendar';
 import { formatLongDate, greetingFor } from '../dates';
 import { getHome, getUpcomingEvents } from '../home.api';
 
-/** The signed-in landing page. Each part shows as soon as its data arrives. */
+/**
+ * The signed-in landing page. Each part shows as soon as its data arrives.
+ * Its layout follows the room the page has (@container), not the window: the sidebar can be full or minimized.
+ * From 896px (@4xl) the right column sits beside the rest; below that it's a row under it, and one column on phones.
+ */
 export default function HomePage() {
     const { user } = useAuth();
     const home = useLoad(getHome);
@@ -26,12 +30,13 @@ export default function HomePage() {
     // If the schedule fails to load, show it empty instead of loading forever.
     const events = upcoming.data?.events ?? (upcoming.error ? [] : null);
 
+    // mobile:…min-h-11: on phones and tablets every button and link is at least 44px tall.
     return (
-        <section className="mx-auto max-w-[1200px]">
+        <section className="@container mx-auto max-w-[1200px] mobile:[&_:is(a,button)]:min-h-11">
             <title>Home · Khameo</title>
 
             <p className="text-xs text-muted">{formatLongDate(now)}</p>
-            <h1 className="mt-1 text-[32px] leading-tight text-ink">
+            <h1 className="mt-1 text-[28px] leading-tight wrap-break-word text-ink @md:text-[32px]">
                 {greetingFor(now)}
                 {firstName && `, ${firstName}`}
             </h1>
@@ -47,7 +52,7 @@ export default function HomePage() {
                     </Button>
                 </Panel>
             ) : (
-                <div className="mt-6 grid grid-cols-[1fr_300px] items-start gap-4">
+                <div className="mt-6 grid grid-cols-1 items-start gap-4 @4xl:grid-cols-[1fr_300px]">
                     <div className="min-w-0 space-y-4">
                         {home.data ? (
                             <>
@@ -60,7 +65,8 @@ export default function HomePage() {
                         )}
                     </div>
 
-                    <aside className="space-y-4">
+                    {/* In between: scores on the left, the calendar on the right, equally tall. */}
+                    <aside className="grid min-w-0 grid-cols-1 gap-4 @xl:grid-cols-2 @4xl:grid-cols-1">
                         {home.data ? (
                             <>
                                 <HealthScore health={home.data.health} />
@@ -69,7 +75,14 @@ export default function HomePage() {
                         ) : (
                             <Placeholder height="h-[260px]" />
                         )}
-                        {events ? <UpcomingCalendar events={events} /> : <Placeholder height="h-[200px]" />}
+                        {events ? (
+                            <UpcomingCalendar
+                                events={events}
+                                className="@xl:col-start-2 @xl:row-span-2 @xl:row-start-1 @4xl:col-auto @4xl:row-auto"
+                            />
+                        ) : (
+                            <Placeholder height="h-[200px]" />
+                        )}
                     </aside>
                 </div>
             )}

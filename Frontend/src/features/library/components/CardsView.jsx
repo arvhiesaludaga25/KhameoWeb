@@ -28,9 +28,9 @@ export default function CardsView({ filters, version, onArchive }) {
 
     return (
         <div className={cn('transition-opacity', loading && 'opacity-60')} aria-busy={loading}>
-            <ul className="grid grid-cols-3 gap-3">
+            <ul className="grid grid-cols-1 gap-3 @xl:grid-cols-2 @4xl:grid-cols-3">
                 {data.sessions.map((session) => (
-                    <li key={session.id} className="flex">
+                    <li key={session.id} className="flex min-w-0">
                         <SessionCard session={session} onArchive={onArchive} />
                     </li>
                 ))}

@@ -11,7 +11,10 @@ import { LoadError, LoadingBox } from './LoadProblem';
 import RangeHeader from './RangeHeader';
 import SourceIcon from './SourceIcon';
 
-/** `anchor` is any day of the week to show; `onMove(±1)` and `onToday()` change it. */
+/**
+ * `anchor` is any day of the week to show; `onMove(±1)` and `onToday()` change it.
+ * Seven columns need 896px of room. With less, the days take two rows (Mon–Thu, Fri–Sun), or go one under another.
+ */
 export default function WeekView({ anchor, filters, version, onMove, onToday }) {
     const monday = startOfWeek(anchor);
     const nextMonday = addDays(monday, 7);
@@ -34,7 +37,12 @@ export default function WeekView({ anchor, filters, version, onMove, onToday }) 
                 <LoadingBox height="h-[260px]" />
             ) : (
                 <>
-                    <ol className={cn('grid grid-cols-7 gap-2 transition-opacity', loading && 'opacity-60')}>
+                    <ol
+                        className={cn(
+                            'grid grid-cols-1 gap-2 transition-opacity @min-[40rem]:grid-cols-4 @4xl:grid-cols-7',
+                            loading && 'opacity-60',
+                        )}
+                    >
                         {days.map((day) => (
                             <DayColumn
                                 key={day.toISOString()}
@@ -56,15 +64,16 @@ function DayColumn({ day, sessions }) {
     return (
         <li
             className={cn(
-                'min-h-[240px] rounded-xl border p-2',
+                'rounded-xl border p-2 @min-[40rem]:min-h-[240px]',
                 isToday ? 'border-brand bg-brand-soft' : 'border-divider bg-white/60',
+                sessions.length === 0 && '@max-[40rem]:flex @max-[40rem]:items-center @max-[40rem]:justify-between',
             )}
         >
             <p className="px-1 text-[11px] text-muted">
                 {formatWeekday(day)} <span className="text-sm font-semibold text-ink">{day.getDate()}</span>
             </p>
             {sessions.length === 0 ? (
-                <p className="mt-2 px-1 text-[11px] text-muted">No sessions</p>
+                <p className="px-1 text-[11px] text-muted @min-[40rem]:mt-2">No sessions</p>
             ) : (
                 <ul className="mt-2 space-y-2">
                     {sessions.map((session) => (
@@ -112,11 +121,14 @@ function WeekSummary({ sessions }) {
     ];
 
     return (
-        <dl className="flex gap-8 rounded-card border border-divider bg-white px-4 py-3">
+        <dl className="flex flex-col gap-2 rounded-card border border-divider bg-white px-4 py-3 @md:flex-row @md:flex-wrap @md:gap-x-8">
             {items.map((item) => (
-                <div key={item.label}>
+                <div
+                    key={item.label}
+                    className="@max-md:flex @max-md:items-baseline @max-md:justify-between @max-md:gap-4"
+                >
                     <dt className="text-[11px] text-muted">{item.label}</dt>
-                    <dd className="mt-0.5 text-sm font-semibold text-ink">{item.value}</dd>
+                    <dd className="text-sm font-semibold text-ink @max-md:text-right @md:mt-0.5">{item.value}</dd>
                 </div>
             ))}
         </dl>

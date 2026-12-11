@@ -11,6 +11,7 @@ const PER_DAY = 2;
 /**
  * `month` is the 1st of the month shown; `events` cover the whole grid.
  * Clicking a day calls `onOpenDay(day)`, which opens the Week view on that week.
+ * Under 640px of room a day only fits a dot per event; under 960px an event's text takes two lines.
  */
 export default function MonthView({ month, events, onOpenDay }) {
     const today = new Date();
@@ -19,27 +20,28 @@ export default function MonthView({ month, events, onOpenDay }) {
 
     return (
         <>
-            <div className="grid grid-cols-7 gap-2 text-xs text-muted">
+            <div className="grid grid-cols-7 gap-1 text-xs text-muted @min-[40rem]:gap-2">
                 {WEEKDAYS.map((name) => (
-                    <span key={name} className="px-1">
+                    <span key={name} className="@max-[40rem]:text-center @min-[40rem]:px-1">
                         {name}
                     </span>
                 ))}
             </div>
-            <ol className="mt-1 grid grid-cols-7 gap-2">
+            <ol className="mt-1 grid grid-cols-7 gap-1 @min-[40rem]:gap-2">
                 {days.map((day) => {
                     const inMonth = day.getMonth() === month.getMonth();
                     const isToday = isSameDay(day, today);
                     const dayEvents = events.filter((event) => isSameDay(event.starts_at, day));
                     const extra = dayEvents.length - PER_DAY;
                     return (
-                        <li key={day.toISOString()}>
+                        <li key={day.toISOString()} className="@min-[40rem]:min-h-28 @min-[60rem]:min-h-0">
                             <button
                                 type="button"
                                 onClick={() => onOpenDay(day)}
                                 aria-label={`${day.toDateString()}, ${dayEvents.length} events`}
                                 className={cn(
-                                    'flex h-24 w-full flex-col rounded-xl border p-1.5 text-left transition-colors hover:border-brand',
+                                    'flex h-14 w-full flex-col rounded-xl border p-1.5 text-left transition-colors hover:border-brand',
+                                    '@max-[40rem]:items-center @min-[40rem]:h-full @min-[60rem]:h-24',
                                     isToday && 'border-brand bg-brand-soft',
                                     !isToday && inMonth && 'border-divider bg-white',
                                     !inMonth && 'border-transparent bg-canvas text-muted',
@@ -48,12 +50,15 @@ export default function MonthView({ month, events, onOpenDay }) {
                                 <span className={cn('px-1 text-xs', isToday ? 'font-semibold text-brand' : 'text-ink')}>
                                     {day.getDate()}
                                 </span>
-                                <span className="mt-1 space-y-1">
+                                <span className="mt-1 @max-[40rem]:flex @max-[40rem]:items-center @max-[40rem]:gap-1 @min-[40rem]:w-full @min-[40rem]:space-y-1">
                                     {dayEvents.slice(0, PER_DAY).map((event) => (
                                         <EventLine key={event.id} event={event} />
                                     ))}
                                     {extra > 0 && (
-                                        <span className="block px-1 text-[10px] text-muted">+{extra} more</span>
+                                        <span className="block text-[10px] text-muted @min-[40rem]:px-1">
+                                            +{extra}
+                                            <span className="@max-[40rem]:hidden"> more</span>
+                                        </span>
                                     )}
                                 </span>
                             </button>
@@ -72,9 +77,9 @@ function EventLine({ event }) {
     const lead = event.score != null ? `Score ${event.score}` : formatTime(event.starts_at);
 
     return (
-        <span className="flex items-center gap-1 rounded-md bg-canvas px-1 py-0.5 text-[10px] text-ink">
+        <span className="flex items-center gap-1 text-[10px] text-ink @min-[40rem]:rounded-md @min-[40rem]:bg-canvas @min-[40rem]:px-1 @min-[40rem]:py-0.5">
             <span aria-hidden="true" className={cn('size-1.5 shrink-0 rounded-full', status.dot)} />
-            <span className="truncate">
+            <span className="@max-[40rem]:hidden @max-[60rem]:line-clamp-2 @min-[60rem]:truncate">
                 {lead} · {event.title}
             </span>
         </span>

@@ -20,7 +20,7 @@ export function IconLink({ session, action }) {
             to={url(session)}
             aria-label={`${label}: ${session.title}`}
             title={label}
-            className="grid size-8 shrink-0 place-items-center rounded-lg border border-divider text-ink hover:bg-canvas"
+            className="grid size-8 shrink-0 place-items-center rounded-lg border border-divider text-ink hover:bg-canvas mobile:size-11"
         >
             <Icon aria-hidden="true" className="size-3.5" />
         </Link>
@@ -35,8 +35,8 @@ export function RetryButton({ session, compact = false }) {
     const retry = retryOf(session);
     const Icon = retry.locked ? Lock : RotateCcw;
     const classes = cn(
-        'flex h-8 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold',
-        compact ? 'w-8 shrink-0' : 'flex-1 px-3',
+        'flex h-8 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold mobile:h-11',
+        compact ? 'w-8 shrink-0 mobile:w-11' : 'flex-1 px-3',
         retry.locked ? 'cursor-not-allowed bg-canvas text-muted' : 'bg-brand-soft text-brand hover:bg-[#DCEDEA]',
     );
     const content = (

@@ -10,10 +10,14 @@ const OPTIONS = [
     { id: 'month', label: 'Month', icon: CalendarDays },
 ];
 
-/** <ViewSwitch value={view} onChange={(view) => update({ view })} /> */
+/** <ViewSwitch value={view} onChange={(view) => update({ view })} />. Fills its row in a small window or on a phone. */
 export default function ViewSwitch({ value, onChange }) {
     return (
-        <div role="tablist" aria-label="Library view" className="flex gap-1 rounded-xl bg-divider/70 p-1">
+        <div
+            role="tablist"
+            aria-label="Library view"
+            className="flex gap-1 rounded-xl bg-divider/70 p-1 @max-xl:w-full @max-xl:*:flex-1 @xl:mr-auto @4xl:mr-0"
+        >
             {OPTIONS.map((option) => {
                 const Icon = option.icon;
                 const selected = value === option.id;
@@ -25,7 +29,7 @@ export default function ViewSwitch({ value, onChange }) {
                         aria-selected={selected}
                         onClick={() => onChange(option.id)}
                         className={cn(
-                            'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+                            'flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors @max-md:px-1',
                             selected ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink',
                         )}
                     >

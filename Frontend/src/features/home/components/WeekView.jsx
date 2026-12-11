@@ -6,20 +6,27 @@ import Pill from '../../groups/components/Pill';
 import { addDays, formatTime, formatWeekday, isSameDay } from '../dates';
 import { statusOf } from '../eventStatus';
 
-/** `weekStart` is the Monday; `events` are the events of that week. */
+/**
+ * `weekStart` is the Monday; `events` are the events of that week.
+ * Seven columns need 960px of room. With less, the days take two rows (Mon–Thu, Fri–Sun), or go one under another.
+ */
 export default function WeekView({ weekStart, events }) {
     const today = new Date();
     const days = Array.from({ length: 7 }, (_, index) => addDays(weekStart, index));
 
     return (
-        <ol className="grid grid-cols-7 gap-2">
+        <ol className="grid grid-cols-1 gap-2 @min-[40rem]:grid-cols-4 @min-[60rem]:grid-cols-7">
             {days.map((day) => {
                 const isToday = isSameDay(day, today);
                 const dayEvents = events.filter((event) => isSameDay(event.starts_at, day));
                 return (
                     <li
                         key={day.toISOString()}
-                        className={cn('min-h-[180px] rounded-xl p-2', isToday ? 'bg-brand-soft' : 'bg-canvas')}
+                        className={cn(
+                            'rounded-xl p-2 @min-[40rem]:min-h-[180px]',
+                            isToday ? 'bg-brand-soft' : 'bg-canvas',
+                            dayEvents.length === 0 && '@max-[40rem]:flex @max-[40rem]:items-center @max-[40rem]:justify-between',
+                        )}
                     >
                         <p className="flex items-center gap-1.5 px-1 text-xs text-muted">
                             {formatWeekday(day)}
@@ -27,7 +34,7 @@ export default function WeekView({ weekStart, events }) {
                             {isToday && <Pill tone="success">Today</Pill>}
                         </p>
                         {dayEvents.length === 0 ? (
-                            <p className="mt-2 px-1 text-[11px] text-muted">Nothing scheduled</p>
+                            <p className="px-1 text-[11px] text-muted @min-[40rem]:mt-2">Nothing scheduled</p>
                         ) : (
                             <ul className="mt-2 space-y-2">
                                 {dayEvents.map((event) => (
@@ -55,7 +62,7 @@ function EventCard({ event }) {
         >
             <span className="block text-[11px] text-muted">{formatTime(event.starts_at)}</span>
             <span className="block text-xs leading-snug font-semibold text-ink">{event.title}</span>
-            <span className="block truncate text-[11px] text-muted">{event.where}</span>
+            <span className="block text-[11px] wrap-break-word text-muted @min-[60rem]:truncate">{event.where}</span>
             <span className="mt-1 block">
                 {event.score != null ? (
                     <Pill>Score {event.score}</Pill>

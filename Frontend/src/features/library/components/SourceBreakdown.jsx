@@ -13,7 +13,7 @@ export default function SourceBreakdown({ sources }) {
                     <li key={source.id} className="flex items-center gap-3">
                         <SourceIcon kind={source.kind} logoUrl={source.logo_url} />
                         <div className="min-w-0 flex-1">
-                            <p className="truncate text-xs font-semibold text-ink">{source.label}</p>
+                            <p className="text-xs font-semibold wrap-break-word text-ink @min-[66rem]:truncate">{source.label}</p>
                             <p className="text-[11px] text-muted">
                                 {source.count} {source.count === 1 ? 'session' : 'sessions'} · {source.note}
                             </p>

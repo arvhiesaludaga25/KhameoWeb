@@ -8,12 +8,15 @@ import { statusOf } from '../eventStatus';
 
 const SHOWN = 4;
 
-/** `events` are the upcoming events (soonest first). Each row opens the event's `url`. */
-export default function UpcomingCalendar({ events }) {
+/**
+ * `events` are the upcoming events (soonest first). Each row opens the event's `url`.
+ * Long names end in "…" in the narrow right column, and wrap everywhere else.
+ */
+export default function UpcomingCalendar({ events, className }) {
     const shown = events.slice(0, SHOWN);
 
     return (
-        <Panel title="Calendar">
+        <Panel title="Calendar" className={className}>
             {shown.length === 0 ? (
                 <p className="mt-3 text-sm text-muted">Nothing coming up.</p>
             ) : (
@@ -34,10 +37,10 @@ export default function UpcomingCalendar({ events }) {
                                         <span className="text-base font-semibold text-ink">{date.getDate()}</span>
                                     </span>
                                     <span className="min-w-0 flex-1">
-                                        <span className="block truncate text-xs font-semibold text-ink">
+                                        <span className="block text-xs font-semibold wrap-break-word text-ink @4xl:truncate">
                                             {event.title}
                                         </span>
-                                        <span className="block truncate text-[11px] text-muted">
+                                        <span className="block text-[11px] wrap-break-word text-muted @4xl:truncate">
                                             {formatTime(date)} · {event.where}
                                         </span>
                                     </span>

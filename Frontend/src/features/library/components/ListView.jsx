@@ -25,7 +25,10 @@ const LEGEND = [
     { icon: Ellipsis, label: 'Transcript, compare, archive' },
 ];
 
-/** `filters`, `page`, `perPage` and `onChange` come from useLibraryParams. */
+/**
+ * `filters`, `page`, `perPage` and `onChange` come from useLibraryParams.
+ * A table from 800px of room (@min-[50rem]). With less, each row becomes a card: two side by side, or one on phones.
+ */
 export default function ListView({ filters, page, perPage, version, onChange, onArchive }) {
     const { data, loading, error, reload } = useKeyedLoad(
         `${JSON.stringify(filters)}|${page}|${perPage}|${version}`,
@@ -48,11 +51,12 @@ export default function ListView({ filters, page, perPage, version, onChange, on
 
     return (
         <div className={cn('transition-opacity', loading && 'opacity-60')} aria-busy={loading}>
-            <div className="overflow-hidden rounded-card border border-divider bg-white">
-                <table className="w-full text-left text-sm">
-                    <thead className="bg-canvas text-[11px] text-muted">
+            {/* Clipped sideways only, so the "…" menu of the last rows isn't cut off. */}
+            <div className="@min-[50rem]:overflow-x-clip @min-[50rem]:rounded-card @min-[50rem]:border @min-[50rem]:border-divider @min-[50rem]:bg-white">
+                <table className="block w-full text-left text-sm @min-[50rem]:table">
+                    <thead className="hidden text-[11px] text-muted *:*:bg-canvas @min-[50rem]:table-header-group">
                         <tr>
-                            <th className="w-14 py-2.5">
+                            <th className="w-14 rounded-tl-[17px] py-2.5">
                                 <span className="sr-only">Source</span>
                             </th>
                             <th className="py-2.5 font-normal">Session</th>
@@ -60,13 +64,19 @@ export default function ListView({ filters, page, perPage, version, onChange, on
                             <th className="w-16 py-2.5 font-normal">Length</th>
                             <th className="w-36 py-2.5 font-normal">Attempts</th>
                             <th className="w-24 py-2.5 font-normal">Score</th>
-                            <th className="w-40 py-2.5 pr-4 text-right font-normal">Actions</th>
+                            <th className="w-40 rounded-tr-[17px] py-2.5 pr-4 text-right font-normal">Actions</th>
                         </tr>
                     </thead>
                     {byMonth(data.sessions).map(([month, sessions]) => (
-                        <tbody key={month}>
-                            <tr>
-                                <th colSpan={7} className="px-4 pt-3 pb-2 text-[11px] font-normal text-muted">
+                        <tbody
+                            key={month}
+                            className="grid grid-cols-1 gap-3 not-first:mt-4 @xl:grid-cols-2 @min-[50rem]:table-row-group"
+                        >
+                            <tr className="col-span-full block @min-[50rem]:table-row">
+                                <th
+                                    colSpan={7}
+                                    className="px-1 text-[11px] font-normal text-muted @min-[50rem]:px-4 @min-[50rem]:pt-3 @min-[50rem]:pb-2"
+                                >
                                     {month}
                                 </th>
                             </tr>
@@ -76,7 +86,7 @@ export default function ListView({ filters, page, perPage, version, onChange, on
                         </tbody>
                     ))}
                 </table>
-                <ul className="flex flex-wrap gap-x-5 gap-y-1 border-t border-divider px-4 py-3 text-[11px] text-muted">
+                <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 px-1 text-[11px] text-muted @min-[50rem]:mt-0 @min-[50rem]:border-t @min-[50rem]:border-divider @min-[50rem]:px-4 @min-[50rem]:py-3">
                     {LEGEND.map(({ icon: Icon, label }) => (
                         <li key={label} className="flex items-center gap-1">
                             <Icon aria-hidden="true" className="size-3" />
@@ -97,30 +107,48 @@ export default function ListView({ filters, page, perPage, version, onChange, on
     );
 }
 
+// Date, Length and Attempts: a line of their own on a card, a cell in the table.
+const DETAIL = 'col-span-full flex items-center self-start gap-3 @min-[50rem]:table-cell @min-[50rem]:py-3';
+
+/** The column's name in front of its value on a card, where the table's header is hidden. */
+function CardLabel({ children }) {
+    return <span className="w-16 shrink-0 text-xs text-muted @min-[50rem]:hidden">{children}</span>;
+}
+
 function SessionRow({ session, onArchive }) {
     const score = scoreOf(session);
     const change = changeOf(session);
 
     return (
-        <tr className="border-t border-divider">
-            <td className="py-3 pl-4">
+        <tr className="grid grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_auto_auto_1fr_auto] gap-x-3 gap-y-2 rounded-card border border-divider bg-white p-4 @min-[50rem]:table-row @min-[50rem]:border-x-0 @min-[50rem]:border-b-0 @min-[50rem]:bg-transparent">
+            <td className="@min-[50rem]:py-3 @min-[50rem]:pl-4">
                 <SourceIcon kind={session.kind} logoUrl={session.group?.logo_url} />
             </td>
-            <td className="py-3 pr-3">
-                <Link to={reportUrl(session)} className="font-semibold text-ink hover:underline">
+            <td className="wrap-break-word @min-[50rem]:py-3 @min-[50rem]:pr-3">
+                <Link
+                    to={reportUrl(session)}
+                    className="font-semibold text-ink hover:underline mobile:relative mobile:-my-3 mobile:block mobile:py-3"
+                >
                     {session.title}
                 </Link>
-                <p className="truncate text-[11px] text-muted">
+                <p className="text-[11px] text-muted @min-[66rem]:truncate">
                     <span className={`font-semibold ${kindOf(session).text}`}>{sourceLabel(session)}</span> ·{' '}
                     {session.detail}
                 </p>
             </td>
-            <td className="py-3 text-xs text-ink">{formatShortDay(session.started_at)}</td>
-            <td className="py-3 text-xs text-ink">{formatLength(session.duration_seconds)}</td>
-            <td className="py-3">
+            <td className={cn(DETAIL, 'text-xs text-ink')}>
+                <CardLabel>Date</CardLabel>
+                {formatShortDay(session.started_at)}
+            </td>
+            <td className={cn(DETAIL, 'text-xs text-ink')}>
+                <CardLabel>Length</CardLabel>
+                {formatLength(session.duration_seconds)}
+            </td>
+            <td className={DETAIL}>
+                <CardLabel>Attempts</CardLabel>
                 <AttemptDots attempts={session.attempts} />
             </td>
-            <td className="py-3">
+            <td className="col-start-3 row-start-1 text-right @min-[50rem]:py-3 @min-[50rem]:text-left">
                 <span className={`font-display text-lg ${scoreColor(score)}`}>{score}</span>
                 {change != null && (
                     <Pill tone="success" className="ml-1.5">
@@ -128,8 +156,8 @@ function SessionRow({ session, onArchive }) {
                     </Pill>
                 )}
             </td>
-            <td className="py-3 pr-4">
-                <div className="flex items-center justify-end gap-1.5">
+            <td className="col-span-full mt-1 border-t border-divider pt-3 @min-[50rem]:border-t-0 @min-[50rem]:pr-4 @min-[50rem]:pb-3">
+                <div className="flex items-center gap-1.5 *:last:ml-auto @min-[50rem]:justify-end @min-[50rem]:*:last:ml-0">
                     <IconLink session={session} action="report" />
                     <IconLink session={session} action="listen" />
                     <RetryButton session={session} compact />
@@ -143,7 +171,7 @@ function SessionRow({ session, onArchive }) {
 /** One round badge per attempt's score; the latest is dark. Then "2 tries". */
 function AttemptDots({ attempts }) {
     return (
-        <span className="flex items-center gap-1">
+        <span className="flex items-center gap-1 @max-[66rem]:flex-wrap">
             {attempts.map((score, index) => {
                 const latest = index === attempts.length - 1;
                 return (
