@@ -118,7 +118,7 @@ export default function SetupLayout({ flow }) {
     const problem = stepProblem(index, draft);
 
     return (
-        <section className="flex min-h-[calc(100dvh-4rem)] flex-col max-lg:min-h-[calc(100dvh-var(--top-bar)-3rem-var(--tab-bar))]">
+        <section className="flex min-h-[calc(100dvh-4rem)] flex-col mobile:min-h-[calc(100dvh-var(--top-bar)-3rem-var(--tab-bar))]">
             <title>{isReview ? 'Review · Khameo' : 'Set up your session · Khameo'}</title>
 
             <header className="flex items-start justify-between gap-4">

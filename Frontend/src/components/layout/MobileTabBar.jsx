@@ -1,9 +1,10 @@
-// FRONTEND ONLY: the bottom navigation below 1024px, where the Sidebar is hidden. No backend calls.
+// FRONTEND ONLY: the bottom navigation on phones and tablets, where the Sidebar is hidden. No backend calls.
 
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Ellipsis, X } from 'lucide-react';
 import { NAV_ITEMS } from './navItems';
+import useMediaQuery, { DESKTOP_QUERY } from '../../hooks/useMediaQuery';
 import { cn } from '../../lib/utils';
 
 const TABS = NAV_ITEMS.filter((item) => item.tabLabel);
@@ -24,13 +25,17 @@ function tabClass(active) {
 export default function MobileTabBar() {
     const { pathname } = useLocation();
     const [moreOpen, setMoreOpen] = useState(false);
+    const desktop = useMediaQuery(DESKTOP_QUERY);
     const onMorePage = MORE_ITEMS.some((item) => pathname === item.to || pathname.startsWith(`${item.to}/`));
+
+    // Turning a tablet sideways can bring the Sidebar back. A hidden open <dialog> would still block the page.
+    if (desktop && moreOpen) setMoreOpen(false);
 
     return (
         <>
             <nav
                 aria-label="Main"
-                className="fixed inset-x-0 bottom-0 z-30 h-(--tab-bar) border-t border-divider bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+                className="fixed inset-x-0 bottom-0 z-30 h-(--tab-bar) border-t border-divider bg-white pb-[env(safe-area-inset-bottom)] desktop:hidden"
             >
                 <ul className="mx-auto grid h-full max-w-[640px] grid-cols-5">
                     {TABS.map((item) => (
@@ -71,15 +76,6 @@ function MoreSheet({ open, onClose }) {
         else if (!open && dialog.open) dialog.close();
     }, [open]);
 
-    // Turning a tablet sideways can bring the Sidebar back. A hidden open <dialog> would still block the page.
-    useEffect(() => {
-        if (!open) return undefined;
-        const wide = window.matchMedia('(min-width: 64rem)');
-        const closeWhenWide = () => wide.matches && onClose();
-        wide.addEventListener('change', closeWhenWide);
-        return () => wide.removeEventListener('change', closeWhenWide);
-    }, [open, onClose]);
-
     return (
         <dialog
             ref={ref}
@@ -90,7 +86,7 @@ function MoreSheet({ open, onClose }) {
             }}
             // A click on the <dialog> itself (not its content) is a click on the backdrop.
             onClick={(event) => event.target === event.currentTarget && onClose()}
-            className="mt-auto w-full max-w-full rounded-t-card bg-white pb-[env(safe-area-inset-bottom)] text-ink shadow-xl backdrop:bg-ink/40 lg:hidden"
+            className="mt-auto w-full max-w-full rounded-t-card bg-white pb-[env(safe-area-inset-bottom)] text-ink shadow-xl backdrop:bg-ink/40 desktop:hidden"
         >
             <div className="mx-auto max-w-[640px] p-3">
                 <div className="flex items-center justify-between pl-3">

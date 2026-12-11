@@ -192,7 +192,7 @@ export default function GroupLayout() {
     );
 }
 
-/** The group's tab bar. Below 1024px it scrolls sideways. */
+/** The group's tab bar. When it doesn't fit, it scrolls sideways on phones and tablets, and wraps on desktop. */
 function GroupTabs({ tabs, base }) {
     const { pathname } = useLocation();
     const rowRef = useCurrentTabInView();
@@ -201,7 +201,7 @@ function GroupTabs({ tabs, base }) {
         <nav
             ref={rowRef}
             aria-label="Group sections"
-            className="relative mt-4 inline-flex gap-1 rounded-xl bg-divider/70 p-1 max-lg:max-w-full max-lg:overflow-x-auto max-lg:[scrollbar-width:none]"
+            className="relative mt-4 inline-flex gap-1 rounded-xl bg-divider/70 p-1 max-lg:max-w-full mobile:overflow-x-auto mobile:[scrollbar-width:none] desktop:max-lg:flex-wrap"
         >
             {tabs.map((tab) => {
                 const alsoActive = isAlsoActive(tab, pathname, base);
@@ -214,7 +214,7 @@ function GroupTabs({ tabs, base }) {
                         data-current={alsoActive || undefined}
                         className={({ isActive }) =>
                             cn(
-                                'grid h-9 place-items-center rounded-lg px-3 text-xs font-semibold transition-colors max-lg:h-11 max-lg:whitespace-nowrap',
+                                'grid h-9 place-items-center rounded-lg px-3 text-xs font-semibold transition-colors max-lg:whitespace-nowrap mobile:h-11',
                                 isActive || alsoActive ? 'bg-brand text-white' : 'text-muted hover:text-ink',
                             )
                         }

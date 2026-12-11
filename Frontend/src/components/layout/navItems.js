@@ -1,5 +1,5 @@
-// The app's main pages, in one place for the Sidebar (1024px and up) and the MobileTabBar (below that).
-// Pages with a `tabLabel` get their own tab on small screens; the others go under More.
+// The app's main pages, in one place for the Sidebar (desktop) and the MobileTabBar (phones and tablets).
+// Pages with a `tabLabel` get their own tab in the MobileTabBar; the others go under More.
 
 import { AudioLines, ChartNoAxesColumn, House, LibraryBig, Mic, Settings, Users } from 'lucide-react';
 

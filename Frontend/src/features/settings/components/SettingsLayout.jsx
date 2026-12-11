@@ -1,6 +1,6 @@
 // Shared frame of every Settings page (/settings/...): title, Sign out, the left menu,
 // the page itself in the middle, and the account summary on the right. Below 1024px they stack: the menu is a
-// row that scrolls sideways, then the page, then the summary.
+// row (it scrolls sideways on phones and tablets), then the page, then the summary.
 
 import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
@@ -77,7 +77,7 @@ export default function SettingsLayout() {
                 <nav
                     ref={menuRef}
                     aria-label="Settings sections"
-                    className="relative rounded-card border border-divider bg-white p-2 max-lg:flex max-lg:min-w-0 max-lg:gap-1 max-lg:overflow-x-auto max-lg:p-1 max-lg:[scrollbar-width:none]"
+                    className="relative rounded-card border border-divider bg-white p-2 max-lg:flex max-lg:min-w-0 max-lg:gap-1 max-lg:p-1 mobile:overflow-x-auto mobile:[scrollbar-width:none] desktop:max-lg:flex-wrap"
                 >
                     {SECTIONS.map((section) => (
                         <NavLink
